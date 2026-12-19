@@ -6,6 +6,7 @@ import { useSession } from "@/lib/auth-client";
 
 let ids = new Set<string>();
 let loadedFor: string | null = null;
+let ready = false;
 const listeners = new Set<() => void>();
 const emit = () => listeners.forEach((listener) => listener());
 
@@ -28,6 +29,7 @@ export function useWishlist() {
     api<string[]>("/users/me/wishlist/ids")
       .then(({ data: list }) => {
         ids = new Set(list);
+        ready = true;
         emit();
       })
       .catch(() => (loadedFor = null));
@@ -53,5 +55,5 @@ export function useWishlist() {
     }
   }
 
-  return { signedIn: Boolean(userId), role: (data?.user as { role?: string } | undefined)?.role, saved, toggle };
+  return { ready, signedIn: Boolean(userId), role: (data?.user as { role?: string } | undefined)?.role, saved, toggle };
 }
