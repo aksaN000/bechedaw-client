@@ -7,7 +7,7 @@ import { ConditionBadge } from "./ConditionBadge";
 import { PriceTag } from "./PriceTag";
 import { SaveButton } from "./SaveButton";
 
-export function ListingCard({ listing, priority = false }: { listing: Listing; priority?: boolean }) {
+export function ListingCard({ listing, priority = false, withButton = false }: { listing: Listing; priority?: boolean; withButton?: boolean }) {
   const sold = listing.status === "sold";
   return (
     <Link href={`/listings/${listing._id}`} className="group flex h-full flex-col overflow-hidden rounded-xl border bg-card shadow-card transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lg">
@@ -29,6 +29,7 @@ export function ListingCard({ listing, priority = false }: { listing: Listing; p
             <span className="truncate">{listing.location.split(",")[0]}</span>
           </span>
         </div>
+        {withButton && <span className="mt-3 flex h-9 items-center justify-center rounded-lg border text-sm font-medium transition-colors group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground">View Details</span>}
       </div>
     </Link>
   );
