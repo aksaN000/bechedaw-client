@@ -2,7 +2,9 @@
 
 import { AlertTriangle, CalendarDays, Eye, MapPin, MessageCircleQuestion, ShieldCheck, Store, Tag } from "lucide-react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
+import { toast } from "sonner";
 import { EmptyState } from "@/components/common/EmptyState";
 import { Stars } from "@/components/common/Stars";
 import { UserAvatar } from "@/components/layout/UserMenu";
@@ -27,6 +29,11 @@ const CONDITION_NOTE = {
 export function ListingDetailView({ id }: { id: string }) {
   const [listing, setListing] = useState<(ListingDetail & { heldBy?: string | null }) | null>(null);
   const [error, setError] = useState<{ status: number; message: string } | null>(null);
+  const cancelled = useSearchParams().get("checkout") === "cancelled";
+
+  useEffect(() => {
+    if (cancelled) toast.info("Payment cancelled. Nothing was charged, and the item is free again in a few minutes.");
+  }, [cancelled]);
 
   useEffect(() => {
     let live = true;
