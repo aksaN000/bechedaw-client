@@ -15,3 +15,9 @@ export async function requireRole(role: "user" | "seller" | "admin", path: strin
   if ((user.role ?? "user") !== role) redirect("/unauthorized");
   return user;
 }
+
+export async function requireApprovedSeller() {
+  const user = await requireRole("seller", "/dashboard/seller");
+  if (user.sellerStatus !== "approved") redirect("/dashboard/seller");
+  return user;
+}
