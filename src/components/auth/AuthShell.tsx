@@ -9,9 +9,9 @@ const TAGS = [
 export function AuthShell({ title, subtitle, children }: { title: string; subtitle: string; children: React.ReactNode }) {
   return (
     <div className="container-page grid min-h-[calc(100vh-4rem)] items-stretch gap-10 py-10 lg:grid-cols-2">
-      <section className="relative hidden overflow-hidden rounded-2xl bg-primary p-10 text-primary-foreground lg:flex lg:flex-col lg:justify-between">
+      <section className="relative hidden overflow-hidden rounded-2xl bg-[#0e5a43] p-10 text-white lg:flex dark:bg-[#143a2e] lg:flex-col lg:justify-between">
         <div className="pointer-events-none absolute -top-24 -right-24 size-72 rounded-full bg-marigold/25 blur-3xl" />
-        <Logo className="text-primary-foreground [&_.text-marigold]:text-marigold" />
+        <Logo inverted className="text-white" />
         <div className="relative space-y-4">
           {TAGS.map((tag) => (
             <div key={tag.item} className={`tag-shape ml-6 flex w-fit items-center gap-4 bg-card py-3 pr-5 pl-8 text-card-foreground shadow-card ${tag.tilt}`}>
@@ -26,7 +26,7 @@ export function AuthShell({ title, subtitle, children }: { title: string; subtit
         </div>
         <div className="relative">
           <p className="font-heading text-3xl leading-tight">Pre-owned, well loved, nearby.</p>
-          <p className="mt-2 font-bangla text-lg text-primary-foreground/80">পুরনো জিনিস, নতুন ঠিকানা।</p>
+          <p className="mt-2 font-bangla text-lg text-white/80">পুরনো জিনিস, নতুন ঠিকানা।</p>
         </div>
       </section>
       <section className="mx-auto flex w-full max-w-md flex-col justify-center">
