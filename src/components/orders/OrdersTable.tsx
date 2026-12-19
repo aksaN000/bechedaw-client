@@ -116,8 +116,8 @@ export function OrdersTable({ endpoint, linkBase, side, emptyText, dates = false
                         {shortId(order._id)}
                       </Link>
                     </TableCell>
-                    <TableCell>
-                      <div className="flex max-w-64 items-center gap-3">
+                    <TableCell className="whitespace-normal">
+                      <div className="flex max-w-64 min-w-48 items-center gap-3">
                         <div className="relative size-10 shrink-0 overflow-hidden rounded-md bg-muted">{order.listing.image && <Image src={order.listing.image} alt="" fill sizes="40px" className="object-cover" />}</div>
                         <span className="line-clamp-2 text-sm font-medium">{order.listing.title}</span>
                       </div>
