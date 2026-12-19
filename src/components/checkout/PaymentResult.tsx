@@ -25,7 +25,7 @@ export function PaymentResult() {
   }, [sessionId]);
 
   const order = result?.order;
-  const ordersHref = "/dashboard/user/orders";
+  const ordersHref = "/dashboard/orders";
   return (
     <div className="container-page flex min-h-[60vh] items-center justify-center py-16">
       <div className="w-full max-w-lg rounded-2xl border bg-card p-8 text-center shadow-card">

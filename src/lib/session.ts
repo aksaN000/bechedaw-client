@@ -1,0 +1,17 @@
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
+import { auth } from "./auth";
+import type { SessionUser } from "./roles";
+
+export async function currentUser() {
+  const session = await auth.api.getSession({ headers: await headers() });
+  return (session?.user ?? null) as (SessionUser & { image?: string | null }) | null;
+}
+
+export async function requireRole(role: "user" | "seller" | "admin", path: string) {
+  const user = await currentUser();
+  if (!user) redirect(`/login?redirect=${encodeURIComponent(path)}`);
+  if (role === "user" && user.role === "seller") redirect("/dashboard/seller");
+  if ((user.role ?? "user") !== role) redirect("/unauthorized");
+  return user;
+}
