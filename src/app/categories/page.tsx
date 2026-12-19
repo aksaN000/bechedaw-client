@@ -22,7 +22,7 @@ export default async function CategoriesPage() {
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {categories.map((category, index) => (
               <Reveal key={category._id} delay={(index % 3) * 0.06}>
-                <Link href={`/listings?category=${category.slug}`} className="group flex h-full flex-col overflow-hidden rounded-xl border bg-card shadow-card transition-all hover:-translate-y-0.5 hover:border-primary/40">
+                <Link href={`/categories/${category.slug}`} className="group flex h-full flex-col overflow-hidden rounded-xl border bg-card shadow-card transition-all hover:-translate-y-0.5 hover:border-primary/40">
                   <div className="relative aspect-[16/9] bg-muted">
                     {category.image && <Image src={category.image} alt="" fill sizes="(min-width: 1024px) 33vw, 50vw" className="object-cover" />}
                     <span className="absolute top-3 right-3 rounded-full bg-card/95 px-3 py-1 text-xs font-semibold">{category.listingCount ?? 0} live</span>

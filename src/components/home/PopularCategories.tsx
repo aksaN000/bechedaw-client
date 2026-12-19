@@ -14,7 +14,7 @@ export function PopularCategories({ categories }: { categories: Category[] }) {
         <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
           {categories.slice(0, 6).map((category, index) => (
             <Reveal key={category._id} delay={index * 0.05}>
-              <Link href={`/listings?category=${category.slug}`} className="group relative block aspect-[3/4] overflow-hidden rounded-xl bg-muted">
+              <Link href={`/categories/${category.slug}`} className="group relative block aspect-[3/4] overflow-hidden rounded-xl bg-muted">
                 {category.image && <Image src={category.image} alt="" fill sizes="(min-width: 1024px) 16vw, 45vw" className="object-cover transition-transform duration-500 group-hover:scale-110" />}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-4 text-white">
