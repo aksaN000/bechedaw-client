@@ -33,7 +33,7 @@ const schema = z.object({
 type Values = z.infer<typeof schema>;
 
 export function CategoriesAdmin() {
-  const { data, error, reload } = useApi<Category[]>("/categories");
+  const { data, error, reload } = useApi<Category[]>("/categories?all=true");
   const [editing, setEditing] = useState<Category | "new" | null>(null);
   const act = useAdminAction(reload);
 
