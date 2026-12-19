@@ -60,13 +60,13 @@ export function AssistantChat() {
   }
 
   useEffect(() => {
-    if (asked.current) return;
-    asked.current = true;
     const opening = firstQuestion ?? (listingId ? "Tell me about this listing. Is the price fair, and what should I check before buying?" : null);
-    if (opening) {
-      const timer = setTimeout(() => ask(opening), 0);
-      return () => clearTimeout(timer);
-    }
+    if (asked.current || !opening) return;
+    const timer = setTimeout(() => {
+      asked.current = true;
+      ask(opening);
+    }, 0);
+    return () => clearTimeout(timer);
   });
 
   useEffect(() => {
