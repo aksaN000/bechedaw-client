@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Check, Loader2, ShoppingBag, Store } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Controller, useForm } from "react-hook-form";
+import { Controller, useForm, useWatch } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
 import { ImagePicker } from "@/components/forms/ImagePicker";
@@ -67,7 +67,7 @@ export function RegisterForm() {
   }
 
   const { errors, isSubmitting } = form.formState;
-  const choice = form.watch("accountType");
+  const choice = useWatch({ control: form.control, name: "accountType" });
   return (
     <>
       <form onSubmit={form.handleSubmit(submit)} noValidate>

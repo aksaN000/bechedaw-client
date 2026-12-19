@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { AlertTriangle, Loader2, Save } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
-import { Controller, useForm } from "react-hook-form";
+import { Controller, useForm, useWatch } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
 import { ImagePicker } from "@/components/forms/ImagePicker";
@@ -73,7 +73,7 @@ export function ListingForm({ listing }: { listing?: Listing }) {
 
   const { errors, isSubmitting, dirtyFields } = form.formState;
   const contentDirty = listing && CONTENT.some((key) => (dirtyFields as Record<string, unknown>)[key]);
-  const price = Number(form.watch("price"));
+  const price = Number(useWatch({ control: form.control, name: "price" }));
   const priceDrop = listing && !contentDirty && price > 0 && price < listing.price && (listing.status === "approved" || listing.status === "active");
 
   return (

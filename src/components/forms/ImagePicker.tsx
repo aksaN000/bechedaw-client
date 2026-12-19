@@ -60,8 +60,8 @@ export function ImagePicker({ value, onChange, max = 1, round = false, label = "
         <button
           type="button"
           onClick={() => input.current?.click()}
-          aria-invalid={invalid}
-          className={cn("grid place-items-center border-2 border-dashed text-muted-foreground transition-colors hover:border-primary hover:text-primary aria-invalid:border-destructive", size)}
+          data-invalid={invalid || undefined}
+          className={cn("grid place-items-center border-2 border-dashed text-muted-foreground transition-colors hover:border-primary hover:text-primary data-invalid:border-destructive", size)}
         >
           <span className="flex flex-col items-center gap-1 px-2 text-center text-xs">
             <ImagePlus className="size-5" />

@@ -24,7 +24,7 @@ export function ContactForm() {
 
   async function submit(values: Values) {
     const body = `${values.message}\n\n${values.name} (${values.email})`;
-    window.location.href = `mailto:hello@bechedaw.com?subject=${encodeURIComponent(values.subject)}&body=${encodeURIComponent(body)}`;
+    window.location.assign(`mailto:hello@bechedaw.com?subject=${encodeURIComponent(values.subject)}&body=${encodeURIComponent(body)}`);
     toast.success("Your email app is opening with the message ready to send.");
     form.reset();
   }

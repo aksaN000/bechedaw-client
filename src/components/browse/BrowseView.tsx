@@ -21,7 +21,7 @@ const SORTS = [
   { value: "price-asc", label: "Price: low to high" },
   { value: "price-desc", label: "Price: high to low" },
 ];
-const KEYS = ["search", "category", "condition", "minPrice", "maxPrice", "location", "featured", "sort", "page"] as const;
+type Key = "search" | "category" | "condition" | "minPrice" | "maxPrice" | "location" | "featured" | "sort" | "page";
 
 export function BrowseView() {
   const router = useRouter();
@@ -32,7 +32,7 @@ export function BrowseView() {
   const [error, setError] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
 
-  const read = (key: (typeof KEYS)[number]) => params.get(key) ?? "";
+  const read = (key: Key) => params.get(key) ?? "";
   const values: FilterValues = { category: read("category"), condition: read("condition"), minPrice: read("minPrice"), maxPrice: read("maxPrice"), location: read("location"), featured: read("featured") };
   const search = read("search");
   const sort = read("sort") || "newest";
@@ -50,7 +50,7 @@ export function BrowseView() {
     };
   }, [key]);
 
-  function update(patch: Partial<Record<(typeof KEYS)[number], string>>, keepPage = false) {
+  function update(patch: Partial<Record<Key, string>>, keepPage = false) {
     const next = new URLSearchParams(params.toString());
     for (const [name, value] of Object.entries(patch)) {
       if (value) next.set(name, value);
