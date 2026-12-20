@@ -7,6 +7,7 @@ export function useApi<T>(path: string | null) {
   const [data, setData] = useState<T | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [version, setVersion] = useState(0);
+  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
     if (!path) return;
@@ -16,6 +17,7 @@ export function useApi<T>(path: string | null) {
         if (!live) return;
         setData(body);
         setError(null);
+        setLoaded(true);
       })
       .catch((reason: Error) => live && setError(reason.message));
     return () => {
@@ -24,5 +26,5 @@ export function useApi<T>(path: string | null) {
   }, [path, version]);
 
   const reload = useCallback(() => setVersion((value) => value + 1), []);
-  return { data, error, loading: !data && !error, reload, setData };
+  return { data, error, loading: !loaded && !error, reload, setData };
 }
