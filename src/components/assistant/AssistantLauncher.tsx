@@ -1,6 +1,6 @@
 "use client";
 
-import { Expand, Sparkles } from "lucide-react";
+import { Expand, Sparkles, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -10,6 +10,7 @@ import { askAssistant, useAssistantItem } from "@/lib/assistant";
 import { AssistantChat } from "./AssistantChat";
 
 const HIDDEN = ["/assistant", "/checkout", "/login", "/register"];
+const TIP_KEY = "bechedaw-assistant-sees-tip";
 
 export function AssistantLauncher() {
   const pathname = usePathname();
@@ -17,6 +18,11 @@ export function AssistantLauncher() {
   const listing = pathname.match(/^\/listings\/([a-f\d]{24})$/i)?.[1] ?? null;
   const item = useAssistantItem();
   const seeing = item && item.id === listing ? item : null;
+  const [tipSeen, setTipSeen] = useState(() => typeof window !== "undefined" && localStorage.getItem(TIP_KEY) === "seen");
+  const dismissTip = () => {
+    localStorage.setItem(TIP_KEY, "seen");
+    setTipSeen(true);
+  };
 
   useEffect(() => {
     const onOpen = (event: Event) => {
@@ -31,13 +37,38 @@ export function AssistantLauncher() {
   if (HIDDEN.some((prefix) => pathname.startsWith(prefix))) return null;
 
   return (
-    <Sheet open={open} onOpenChange={setOpen}>
+    <Sheet
+      open={open}
+      onOpenChange={(next) => {
+        setOpen(next);
+        if (next) dismissTip();
+      }}
+    >
+      {seeing && !tipSeen && !open && (
+        <div role="status" className="fixed right-4 bottom-36 z-40 w-72 rounded-2xl border bg-card p-4 text-sm shadow-lg motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 sm:right-6 sm:bottom-24">
+          <button type="button" onClick={dismissTip} aria-label="Dismiss tip" className="absolute top-2 right-2 rounded-md p-1 text-muted-foreground hover:text-foreground">
+            <X className="size-3.5" />
+          </button>
+          <p className="flex items-center gap-1.5 font-semibold">
+            <Sparkles className="size-4 text-sand-ink" aria-hidden /> The assistant can see this item
+          </p>
+          <p className="mt-1 pr-3 text-muted-foreground">Ask if the price is fair, what to check before buying, or for similar items.</p>
+        </div>
+      )}
       <SheetTrigger
         aria-label={listing ? "Ask the assistant about this item" : "Ask the assistant"}
         className="group fixed right-4 bottom-20 z-40 flex size-12 items-center justify-center gap-2 rounded-full bg-primary text-sm font-semibold text-primary-foreground shadow-lg ring-4 ring-background transition-all hover:-translate-y-0.5 hover:shadow-xl sm:right-6 sm:bottom-6 sm:size-auto sm:px-4 sm:py-3"
       >
         <span className="absolute inset-0 rounded-full bg-primary/40 motion-safe:animate-ping" style={{ animationIterationCount: 3 }} aria-hidden />
-        <Sparkles className="relative size-5 text-sand transition-transform group-hover:rotate-12 sm:size-4" aria-hidden />
+        {seeing?.image ? (
+          <span className="relative size-8 shrink-0 sm:size-6">
+            <span className="absolute inset-0 overflow-hidden rounded-full ring-2 ring-sand">
+              <Image src={seeing.image} alt="" fill sizes="32px" className="object-cover" />
+            </span>
+          </span>
+        ) : (
+          <Sparkles className="relative size-5 text-sand transition-transform group-hover:rotate-12 sm:size-4" aria-hidden />
+        )}
         <span className="relative hidden sm:inline">{listing ? "Ask about this item" : "Ask the assistant"}</span>
       </SheetTrigger>
       <SheetContent side="right" className="flex w-full flex-col gap-0 p-0 sm:max-w-md">

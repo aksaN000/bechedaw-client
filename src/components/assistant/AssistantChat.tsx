@@ -87,6 +87,9 @@ export function AssistantChat({ variant = "page", listingId = null, firstQuestio
           </div>
         </div>
       )}
+      {messages.length === 0 && !busy && !listingId && (
+        <p className="chat-in mx-auto max-w-sm text-center text-xs text-muted-foreground">Open the assistant from any listing and it can see that item, so you can simply ask &ldquo;is this a fair price?&rdquo;</p>
+      )}
       {messages.map((message, index) => (
         <div key={index} className={cn("chat-in flex", message.role === "user" ? "justify-end" : "justify-start")}>
           <div className={cn("max-w-[88%] space-y-3", message.role === "user" && "max-w-[80%]")}>
