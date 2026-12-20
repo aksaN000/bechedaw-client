@@ -1,16 +1,18 @@
 "use client";
 
-import { RotateCcw } from "lucide-react";
+import { MapPin, RotateCcw } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useCategories } from "@/lib/categories";
 import { CONDITION_LABEL } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 export type FilterValues = { category: string; condition: string; minPrice: string; maxPrice: string; location: string; featured: string };
 
+const ANYWHERE = "anywhere";
 const CITIES = ["Dhaka", "Chattogram", "Sylhet", "Rajshahi", "Khulna", "Cumilla", "Mymensingh", "Rangpur"];
 
 export function Filters({ values, onChange, onReset }: { values: FilterValues; onChange: (patch: Partial<FilterValues>) => void; onReset: () => void }) {
@@ -78,16 +80,20 @@ export function Filters({ values, onChange, onReset }: { values: FilterValues; o
       </section>
       <section>
         <h3 className="mb-3 text-sm font-semibold">Location</h3>
-        <div className="flex flex-wrap gap-2">
-          <button type="button" className={chip(!values.location)} onClick={() => onChange({ location: "" })}>
-            Anywhere
-          </button>
-          {CITIES.map((city) => (
-            <button key={city} type="button" className={chip(values.location === city)} onClick={() => onChange({ location: city })}>
-              {city}
-            </button>
-          ))}
-        </div>
+        <Select value={values.location || ANYWHERE} onValueChange={(value) => onChange({ location: value === ANYWHERE ? "" : value })}>
+          <SelectTrigger className="w-full" aria-label="Location">
+            <MapPin className="size-4 text-muted-foreground" aria-hidden />
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value={ANYWHERE}>Anywhere in Bangladesh</SelectItem>
+            {CITIES.map((city) => (
+              <SelectItem key={city} value={city}>
+                {city}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
       </section>
       <section>
         <label className="flex cursor-pointer items-center gap-2 text-sm">
