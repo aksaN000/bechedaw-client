@@ -23,12 +23,14 @@ const SORTS = [
 ];
 type Key = "search" | "category" | "condition" | "minPrice" | "maxPrice" | "location" | "featured" | "sort" | "page";
 
-export function BrowseView() {
+export type BrowseResult = { key: string; data: Page<Listing> };
+
+export function BrowseView({ initial }: { initial: BrowseResult | null }) {
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
   const categories = useCategories();
-  const [result, setResult] = useState<Page<Listing> | null>(null);
+  const [loaded, setLoaded] = useState<BrowseResult | null>(initial);
   const [error, setError] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
 
@@ -38,17 +40,21 @@ export function BrowseView() {
   const sort = read("sort") || "newest";
   const page = Number(read("page")) || 1;
   const key = params.toString();
+  const result = loaded?.data ?? null;
+  const pending = loaded !== null && loaded.key !== key;
+  const loadedKey = loaded?.key;
 
   useEffect(() => {
+    if (loadedKey === key) return;
     let live = true;
     const current = new URLSearchParams(key);
     api<Page<Listing>>(`/listings${query({ ...Object.fromEntries(current), limit: 12 })}`, { auth: false })
-      .then(({ data }) => live && (setResult(data), setError(null)))
+      .then(({ data }) => live && (setLoaded({ key, data }), setError(null)))
       .catch((reason: Error) => live && setError(reason.message));
     return () => {
       live = false;
     };
-  }, [key]);
+  }, [key, loadedKey]);
 
   function update(patch: Partial<Record<Key, string>>, keepPage = false) {
     const next = new URLSearchParams(params.toString());
@@ -57,14 +63,10 @@ export function BrowseView() {
       else next.delete(name);
     }
     if (!keepPage) next.delete("page");
-    setResult(null);
-    router.push(`${pathname}?${next.toString()}`, { scroll: false });
+    window.history.pushState(null, "", `${pathname}?${next.toString()}`);
   }
 
-  const reset = () => {
-    setResult(null);
-    router.push(pathname, { scroll: false });
-  };
+  const reset = () => window.history.pushState(null, "", pathname);
 
   const chips = [
     search && { key: "search", label: `"${search}"` },
@@ -139,7 +141,7 @@ export function BrowseView() {
           <EmptyState title="Nothing matches yet" text="Try a wider price range, another city, or fewer filters. New things are listed every day." action={<Button onClick={reset}>Clear filters</Button>} />
         ) : (
           <>
-            <ListingGrid className="xl:grid-cols-3">
+            <ListingGrid className={pending ? "opacity-60 transition-opacity xl:grid-cols-3" : "transition-opacity xl:grid-cols-3"}>
               {result.items.map((listing, index) => (
                 <ListingCard key={listing._id} listing={listing} priority={index < 3} />
               ))}
