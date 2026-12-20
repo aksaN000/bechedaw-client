@@ -147,7 +147,7 @@ export function ListingDetailView({ id, initial }: { id: string; initial: Listin
               </div>
             </div>
           )}
-          <button type="button" onClick={() => openAssistant("Tell me about this item. Is the price fair, and what should I check before buying?")} className="flex items-center gap-3 rounded-xl border border-dashed p-4 text-left text-sm transition-colors hover:border-primary hover:bg-accent/40">
+          <button type="button" onClick={() => openAssistant()} className="flex items-center gap-3 rounded-xl border border-dashed p-4 text-left text-sm transition-colors hover:border-primary hover:bg-accent/40">
             <MessageCircleQuestion className="size-5 text-primary" />
             <span>
               <span className="block font-semibold">Ask the assistant about this item</span>

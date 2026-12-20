@@ -27,11 +27,9 @@ export function AssistantLauncher() {
   useEffect(() => {
     const onOpen = (event: Event) => {
       setOpen(true);
+      setAssistantAttached(true);
       const question = (event as CustomEvent<string | null>).detail;
-      if (question) {
-        setAssistantAttached(true);
-        askAssistant(question, listing);
-      }
+      if (question) askAssistant(question, listing);
     };
     window.addEventListener("assistant:open", onOpen);
     return () => window.removeEventListener("assistant:open", onOpen);
