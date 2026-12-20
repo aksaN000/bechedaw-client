@@ -9,26 +9,30 @@ import { api, type Page, query } from "@/lib/api";
 import { formatNumber } from "@/lib/format";
 import type { Listing } from "@/lib/types";
 
-export function CategoryListings({ slug }: { slug: string }) {
+export function CategoryListings({ slug, initial }: { slug: string; initial: Page<Listing> | null }) {
   const [sort, setSort] = useState("newest");
   const [page, setPage] = useState(1);
-  const [result, setResult] = useState<Page<Listing> | null>(null);
+  const [loaded, setLoaded] = useState<{ key: string; data: Page<Listing> } | null>(initial ? { key: "newest|1", data: initial } : null);
+  const key = `${sort}|${page}`;
+  const result = loaded?.data ?? null;
+  const loadedKey = loaded?.key;
 
   useEffect(() => {
+    if (loadedKey === key) return;
     let live = true;
     api<Page<Listing>>(`/listings${query({ category: slug, sort, page, limit: 12 })}`, { auth: false })
-      .then(({ data }) => live && setResult(data))
-      .catch(() => live && setResult({ items: [], meta: { page: 1, limit: 12, total: 0, totalPages: 1 } }));
+      .then(({ data }) => live && setLoaded({ key, data }))
+      .catch(() => live && setLoaded({ key, data: { items: [], meta: { page: 1, limit: 12, total: 0, totalPages: 1 } } }));
     return () => {
       live = false;
     };
-  }, [slug, sort, page]);
+  }, [slug, sort, page, key, loadedKey]);
 
   return (
     <div className="container-page py-10">
       <div className="mb-6 flex items-center justify-between gap-3">
         <p className="text-sm text-muted-foreground">{result ? `${formatNumber(result.meta.total)} live listing${result.meta.total === 1 ? "" : "s"}` : "Loading..."}</p>
-        <Select value={sort} onValueChange={(value) => (setSort(value), setPage(1), setResult(null))}>
+        <Select value={sort} onValueChange={(value) => (setSort(value), setPage(1))}>
           <SelectTrigger className="w-48" aria-label="Sort listings">
             <SelectValue />
           </SelectTrigger>
@@ -61,7 +65,6 @@ export function CategoryListings({ slug }: { slug: string }) {
               totalPages={result.meta.totalPages}
               onChange={(next) => {
                 setPage(next);
-                setResult(null);
                 window.scrollTo({ top: 0, behavior: "smooth" });
               }}
             />

@@ -3,8 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CategoryListings } from "@/components/category/CategoryListings";
+import type { Page } from "@/lib/api";
 import { serverApi } from "@/lib/server-api";
-import type { Category } from "@/lib/types";
+import type { Category, Listing } from "@/lib/types";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -15,7 +16,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function CategoryPage({ params }: Props) {
   const { slug } = await params;
-  const category = await serverApi<Category>(`/categories/${slug}`, 300);
+  const [category, listings] = await Promise.all([
+    serverApi<Category>(`/categories/${slug}`, 300),
+    serverApi<Page<Listing>>(`/listings?category=${encodeURIComponent(slug)}&sort=newest&page=1&limit=12`, 30),
+  ]);
   if (!category || !category.isActive) notFound();
   return (
     <>
@@ -38,7 +42,7 @@ export default async function CategoryPage({ params }: Props) {
           )}
         </div>
       </section>
-      <CategoryListings slug={slug} />
+      <CategoryListings slug={slug} initial={listings} />
     </>
   );
 }
