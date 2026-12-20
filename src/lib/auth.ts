@@ -14,6 +14,7 @@ const strongEnough = (password: string) => password.length >= 6 && /[A-Z]/.test(
 
 export const auth = betterAuth({
   database: mongodbAdapter(db, { client }),
+  session: { cookieCache: { enabled: true, maxAge: 5 * 60 } },
   emailAndPassword: { enabled: true, minPasswordLength: 6, autoSignIn: true },
   socialProviders: process.env.GOOGLE_CLIENT_ID
     ? { google: { clientId: process.env.GOOGLE_CLIENT_ID, clientSecret: process.env.GOOGLE_CLIENT_SECRET ?? "", prompt: "select_account" } }
