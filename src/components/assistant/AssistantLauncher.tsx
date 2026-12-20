@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import Image from "next/image";
 import { askAssistant, setAssistantAttached, useAssistantSeeing } from "@/lib/assistant";
 import { AssistantChat } from "./AssistantChat";
 
@@ -60,20 +59,12 @@ export function AssistantLauncher() {
         </div>
       )}
       <SheetTrigger
-        aria-label={listing ? "Ask the assistant about this item" : "Ask the assistant"}
+        aria-label="Ask the assistant"
         className="group fixed right-4 bottom-20 z-40 flex size-12 items-center justify-center gap-2 rounded-full bg-primary text-sm font-semibold text-primary-foreground shadow-lg ring-4 ring-background transition-all hover:-translate-y-0.5 hover:shadow-xl sm:right-6 sm:bottom-6 sm:size-auto sm:px-4 sm:py-3"
       >
         <span className="absolute inset-0 rounded-full bg-primary/40 motion-safe:animate-ping" style={{ animationIterationCount: 3 }} aria-hidden />
-        {seeing?.image ? (
-          <span className="relative size-8 shrink-0 sm:size-6">
-            <span className="absolute inset-0 overflow-hidden rounded-full ring-2 ring-sand">
-              <Image src={seeing.image} alt="" fill sizes="32px" className="object-cover" />
-            </span>
-          </span>
-        ) : (
-          <Sparkles className="relative size-5 text-sand transition-transform group-hover:rotate-12 sm:size-4" aria-hidden />
-        )}
-        <span className="relative hidden sm:inline">{listing ? "Ask about this item" : "Ask the assistant"}</span>
+        <Sparkles className="relative size-5 text-sand transition-transform group-hover:rotate-12 sm:size-4" aria-hidden />
+        <span className="relative hidden sm:inline">Ask the assistant</span>
       </SheetTrigger>
       <SheetContent side="right" className="flex w-full flex-col gap-0 p-0 sm:max-w-md">
         <SheetHeader className="border-b px-5 py-4">
