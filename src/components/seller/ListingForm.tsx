@@ -161,7 +161,7 @@ export function ListingForm({ listing }: { listing?: Listing }) {
       <div className="space-y-4">
         <Panel title={listing ? "Save changes" : "Send for review"} className="xl:sticky xl:top-24">
           {listing && contentDirty && (
-            <p className="mb-4 flex items-start gap-2 rounded-lg bg-marigold/15 p-3 text-sm">
+            <p className="mb-4 flex items-start gap-2 rounded-lg bg-shapla/15 p-3 text-sm">
               <AlertTriangle className="mt-0.5 size-4 shrink-0 text-warning" /> Changing photos, title, description, category or condition sends the listing back for review.
             </p>
           )}

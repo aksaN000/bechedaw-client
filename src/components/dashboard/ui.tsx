@@ -15,8 +15,8 @@ export function PageTitle({ title, text, action }: { title: string; text?: strin
   );
 }
 
-export function StatCard({ label, value, hint, icon: Icon, tone = "primary" }: { label: string; value: React.ReactNode; hint?: string; icon: LucideIcon; tone?: "primary" | "marigold" | "danger" | "muted" }) {
-  const tones = { primary: "bg-accent text-accent-foreground", marigold: "bg-marigold/20 text-warning", danger: "bg-destructive/10 text-destructive", muted: "bg-muted text-muted-foreground" };
+export function StatCard({ label, value, hint, icon: Icon, tone = "primary" }: { label: string; value: React.ReactNode; hint?: string; icon: LucideIcon; tone?: "primary" | "shapla" | "danger" | "muted" }) {
+  const tones = { primary: "bg-accent text-accent-foreground", shapla: "bg-shapla/20 text-warning", danger: "bg-destructive/10 text-destructive", muted: "bg-muted text-muted-foreground" };
   return (
     <div className="rounded-xl border bg-card p-5 shadow-card">
       <div className="flex items-start justify-between gap-3">
@@ -57,7 +57,7 @@ export function Panel({ title, action, children, className }: { title?: string; 
 
 const ORDER_TONE: Record<OrderStatus, string> = {
   pending: "bg-muted text-muted-foreground",
-  confirmed: "bg-marigold/20 text-warning",
+  confirmed: "bg-shapla/20 text-warning",
   shipped: "bg-chart-3/20 text-primary",
   delivered: "bg-success/15 text-success",
   cancelled: "bg-muted text-muted-foreground line-through",
@@ -71,7 +71,7 @@ const PAYMENT_TONE: Record<PaymentStatus | "pending", string> = {
   refunded: "bg-destructive/10 text-destructive",
 };
 const LISTING_TONE: Record<ListingStatus, string> = {
-  pending: "bg-marigold/20 text-warning",
+  pending: "bg-shapla/20 text-warning",
   approved: "bg-success/15 text-success",
   active: "bg-success/15 text-success",
   rejected: "bg-destructive/10 text-destructive",
@@ -87,7 +87,7 @@ export const OrderStatusBadge = ({ status }: { status: OrderStatus }) => <Pill c
 export const PaymentBadge = ({ status }: { status: PaymentStatus | "pending" }) => <Pill className={PAYMENT_TONE[status]}>{status}</Pill>;
 export const ListingStatusBadge = ({ status }: { status: ListingStatus }) => <Pill className={LISTING_TONE[status]}>{LISTING_LABEL[status]}</Pill>;
 export const ToneBadge = ({ tone, children }: { tone: "good" | "warn" | "bad" | "muted"; children: React.ReactNode }) => (
-  <Pill className={{ good: "bg-success/15 text-success", warn: "bg-marigold/20 text-warning", bad: "bg-destructive/10 text-destructive", muted: "bg-muted text-muted-foreground" }[tone]}>{children}</Pill>
+  <Pill className={{ good: "bg-success/15 text-success", warn: "bg-shapla/20 text-warning", bad: "bg-destructive/10 text-destructive", muted: "bg-muted text-muted-foreground" }[tone]}>{children}</Pill>
 );
 
 export function TableShell({ children }: { children: React.ReactNode }) {

@@ -59,7 +59,7 @@ export function SellerApplication({ approvedHref }: { approvedHref: string }) {
     return (
       <Panel>
         <div className="flex flex-col items-center py-8 text-center">
-          <span className="grid size-16 place-items-center rounded-full bg-marigold/20 text-warning">
+          <span className="grid size-16 place-items-center rounded-full bg-shapla/20 text-warning">
             <Clock className="size-8" />
           </span>
           <h2 className="mt-4 font-heading text-2xl font-semibold">Your application is being reviewed</h2>

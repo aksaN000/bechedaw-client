@@ -38,7 +38,7 @@ export function ReviewDialog({ orderId, sellerName, onDone }: { orderId: string;
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button variant="marigold">
+        <Button variant="shapla">
           <Star /> Leave a review
         </Button>
       </DialogTrigger>
@@ -52,7 +52,7 @@ export function ReviewDialog({ orderId, sellerName, onDone }: { orderId: string;
             <div className="flex items-center gap-1" role="radiogroup" aria-label="Rating" onMouseLeave={() => setHover(0)}>
               {[1, 2, 3, 4, 5].map((star) => (
                 <button key={star} type="button" role="radio" aria-checked={rating === star} aria-label={`${star} star${star === 1 ? "" : "s"}`} onMouseEnter={() => setHover(star)} onClick={() => setRating(star)} className="p-0.5">
-                  <Star className={cn("size-8 transition-colors", shown >= star ? "fill-marigold text-marigold" : "text-muted-foreground/40")} />
+                  <Star className={cn("size-8 transition-colors", shown >= star ? "fill-shapla text-shapla" : "text-muted-foreground/40")} />
                 </button>
               ))}
               <span className="ml-2 text-sm font-medium">{WORDS[shown]}</span>

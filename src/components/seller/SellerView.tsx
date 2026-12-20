@@ -96,7 +96,7 @@ export function SellerView({ id }: { id: string }) {
                   <div key={row.star} className="flex items-center gap-2 text-xs">
                     <span className="w-3">{row.star}</span>
                     <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted">
-                      <span className="block h-full rounded-full bg-marigold" style={{ width: `${total ? (row.count / total) * 100 : 0}%` }} />
+                      <span className="block h-full rounded-full bg-shapla" style={{ width: `${total ? (row.count / total) * 100 : 0}%` }} />
                     </span>
                     <span className="w-5 text-right text-muted-foreground">{row.count}</span>
                   </div>

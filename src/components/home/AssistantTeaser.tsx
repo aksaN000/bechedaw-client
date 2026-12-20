@@ -9,14 +9,14 @@ export function AssistantTeaser() {
   return (
     <section className="container-page py-20">
       <Reveal>
-        <div className="grid grid-cols-1 items-center gap-10 overflow-hidden rounded-2xl bg-[#0e5a43] p-8 text-white md:p-12 lg:grid-cols-2 dark:bg-[#143a2e]">
+        <div className="grid grid-cols-1 items-center gap-10 overflow-hidden rounded-2xl bg-[#2e3287] p-8 text-white md:p-12 lg:grid-cols-2 dark:bg-[#1f2259]">
           <div>
             <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold">
-              <Sparkles className="size-3.5 text-marigold" /> Bechedaw Assistant
+              <Sparkles className="size-3.5 text-shapla" /> Bechedaw Assistant
             </p>
             <h2 className="mt-4 font-heading text-3xl font-semibold md:text-4xl">Tell it what you need. It searches the real listings.</h2>
             <p className="mt-3 text-white/80">The assistant only recommends listings that are live on Bechedaw right now, with their real prices. It also answers questions about buying, selling and payments.</p>
-            <Button variant="marigold" size="lg" className="mt-6 h-12" asChild>
+            <Button variant="shapla" size="lg" className="mt-6 h-12" asChild>
               <Link href="/assistant">
                 <Bot /> Ask the assistant
               </Link>

@@ -56,7 +56,7 @@ export function NotificationBell() {
           ) : (
             items.map((item) => (
               <Link key={item._id} href={item.link || "#"} className="flex gap-3 border-b px-4 py-3 text-sm last:border-0 hover:bg-muted">
-                <span className={`mt-1.5 size-2 shrink-0 rounded-full ${item.read ? "bg-transparent" : "bg-marigold"}`} />
+                <span className={`mt-1.5 size-2 shrink-0 rounded-full ${item.read ? "bg-transparent" : "bg-shapla"}`} />
                 <span className="min-w-0">
                   <span className="block leading-snug">{item.message}</span>
                   <span className="mt-1 block text-xs text-muted-foreground">{timeAgo(item.createdAt)}</span>

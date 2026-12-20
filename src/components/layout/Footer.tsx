@@ -42,7 +42,7 @@ const SOCIAL = [
 export function Footer() {
   return (
     <footer className="mt-20 border-t bg-card">
-      <div className="border-b bg-[#0e5a43] text-white dark:bg-[#143a2e]">
+      <div className="border-b bg-[#2e3287] text-white dark:bg-[#1f2259]">
         <div className="container-page flex flex-col gap-5 py-8 md:flex-row md:items-center md:justify-between">
           <div>
             <h2 className="font-heading text-2xl font-semibold">Good finds, once a week</h2>

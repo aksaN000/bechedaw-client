@@ -93,7 +93,7 @@ export function AssistantChat() {
       <div className="min-h-[50vh] flex-1 space-y-5 rounded-2xl border bg-card p-4 md:p-6">
         {messages.length === 0 && !busy && (
           <div className="flex flex-col items-center py-10 text-center">
-            <Sparkles className="size-8 text-marigold" />
+            <Sparkles className="size-8 text-shapla" />
             <p className="mt-3 font-semibold">What are you looking for?</p>
             <p className="mt-1 max-w-sm text-sm text-muted-foreground">Describe it in your own words, with a budget or a city if you like.</p>
             <div className="mt-6 flex flex-wrap justify-center gap-2">

@@ -29,9 +29,9 @@ export function NewsletterForm() {
         value={email}
         onChange={(event) => setEmail(event.target.value)}
         placeholder="you@example.com"
-        className="h-11 min-w-0 flex-1 rounded-lg border border-white/25 bg-white/10 px-4 text-sm text-white outline-none placeholder:text-white/60 focus-visible:border-marigold"
+        className="h-11 min-w-0 flex-1 rounded-lg border border-white/25 bg-white/10 px-4 text-sm text-white outline-none placeholder:text-white/60 focus-visible:border-shapla"
       />
-      <button type="submit" className="flex h-11 items-center gap-2 rounded-lg bg-marigold px-4 text-sm font-semibold text-marigold-foreground transition-colors hover:bg-marigold/85">
+      <button type="submit" className="flex h-11 items-center gap-2 rounded-lg bg-shapla px-4 text-sm font-semibold text-shapla-foreground transition-colors hover:bg-shapla/85">
         <Send className="size-4" /> Subscribe
       </button>
     </form>
