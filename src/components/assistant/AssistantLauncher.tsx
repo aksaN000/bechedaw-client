@@ -39,6 +39,7 @@ export function AssistantLauncher() {
 
   return (
     <Sheet
+      modal={false}
       open={open}
       onOpenChange={(next) => {
         setOpen(next);
@@ -64,7 +65,7 @@ export function AssistantLauncher() {
         <Sparkles className="relative size-5 text-sand transition-transform group-hover:rotate-12 sm:size-4" aria-hidden />
         <span className="relative hidden sm:inline">Ask the assistant</span>
       </SheetTrigger>
-      <SheetContent side="right" className="flex w-full flex-col gap-0 p-0 sm:max-w-md">
+      <SheetContent side="right" showOverlay={false} onInteractOutside={(event) => event.preventDefault()} className="flex w-full flex-col gap-0 p-0 shadow-2xl sm:max-w-md">
         <SheetHeader className="border-b px-5 py-4">
           <SheetTitle className="flex items-center gap-2 font-heading text-xl">
             <Sparkles className="size-5 text-sand-ink" aria-hidden /> Bechedaw Assistant
