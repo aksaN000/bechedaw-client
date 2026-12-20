@@ -5,7 +5,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { askAssistant } from "@/lib/assistant";
+import Image from "next/image";
+import { askAssistant, useAssistantItem } from "@/lib/assistant";
 import { AssistantChat } from "./AssistantChat";
 
 const HIDDEN = ["/assistant", "/checkout", "/login", "/register"];
@@ -14,6 +15,8 @@ export function AssistantLauncher() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const listing = pathname.match(/^\/listings\/([a-f\d]{24})$/i)?.[1] ?? null;
+  const item = useAssistantItem();
+  const seeing = item && item.id === listing ? item : null;
 
   useEffect(() => {
     const onOpen = (event: Event) => {
@@ -43,6 +46,19 @@ export function AssistantLauncher() {
             <Sparkles className="size-5 text-sand-ink" aria-hidden /> Bechedaw Assistant
           </SheetTitle>
           <SheetDescription>{listing ? "The assistant can see the item you are looking at. Ask about it, or for others like it." : "Tell it what you need, your budget and your city, or ask how buying and selling work."}</SheetDescription>
+          {seeing && (
+            <div className="flex items-center gap-3 rounded-xl border bg-muted/50 p-2">
+              {seeing.image && (
+                <span className="relative size-10 shrink-0 overflow-hidden rounded-lg bg-muted">
+                  <Image src={seeing.image} alt="" fill sizes="40px" className="object-cover" />
+                </span>
+              )}
+              <span className="min-w-0 text-sm">
+                <span className="block text-xs text-muted-foreground">Looking at</span>
+                <span className="block truncate font-medium">{seeing.title}</span>
+              </span>
+            </div>
+          )}
           <Link href={listing ? `/assistant?listing=${listing}` : "/assistant"} onClick={() => setOpen(false)} className="flex w-fit items-center gap-1.5 text-sm font-semibold text-primary hover:underline">
             <Expand className="size-3.5" aria-hidden /> Open the full page
           </Link>

@@ -9,6 +9,7 @@ import { PriceTag } from "@/components/listing/PriceTag";
 import { Button } from "@/components/ui/button";
 import { askAssistant, clearAssistant, useAssistant } from "@/lib/assistant";
 import type { AssistantCard } from "@/lib/types";
+import { formatTaka } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 const LISTING_STARTERS = ["Is this a fair price?", "What should I check before buying?", "Show me similar items"];
@@ -67,7 +68,7 @@ export function AssistantChat({ variant = "page", listingId = null, firstQuestio
   }, [messages, busy]);
 
   const last = messages.at(-1);
-  const starters = listingId ? LISTING_STARTERS : STARTERS;
+  const starters = (listingId ? LISTING_STARTERS : STARTERS).slice(0, panel ? 3 : 5);
   const thread = (
     <div className={cn("space-y-5", panel ? "min-h-0 flex-1 overflow-y-auto pr-1" : "min-h-[50vh] flex-1 rounded-2xl border bg-card p-4 md:p-6")}>
       {messages.length === 0 && !busy && (
@@ -95,6 +96,19 @@ export function AssistantChat({ variant = "page", listingId = null, firstQuestio
                 message.role === "user" ? "rounded-br-sm bg-primary text-primary-foreground" : message.failed ? "rounded-bl-sm bg-destructive/10 text-destructive" : "rounded-bl-sm bg-muted",
               )}
             >
+              {message.about && (
+                <Link href={`/listings/${message.about.id}`} className="mb-2 flex items-center gap-2.5 rounded-xl bg-primary-foreground/15 p-1.5 pr-3 transition-colors hover:bg-primary-foreground/25">
+                  {message.about.image && (
+                    <span className="relative size-10 shrink-0 overflow-hidden rounded-lg">
+                      <Image src={message.about.image} alt="" fill sizes="40px" className="object-cover" />
+                    </span>
+                  )}
+                  <span className="min-w-0">
+                    <span className="block truncate text-xs font-semibold">{message.about.title}</span>
+                    <span className="block text-xs opacity-80">{formatTaka(message.about.price)}</span>
+                  </span>
+                </Link>
+              )}
               {message.text}
             </div>
             {message.cards && message.cards.length > 0 && (
@@ -110,7 +124,7 @@ export function AssistantChat({ variant = "page", listingId = null, firstQuestio
       {busy && <Typing />}
       {!busy && last?.role === "model" && last.next && last.next.length > 0 && (
         <div className="flex flex-wrap gap-2 pt-1">
-          {last.next.map((suggestion, index) => (
+          {last.next.slice(0, panel ? 2 : 3).map((suggestion, index) => (
             <button key={suggestion} type="button" onClick={() => ask(suggestion)} style={{ animationDelay: `${200 + index * 70}ms` }} className="chat-in rounded-full border border-primary/30 px-3 py-1 text-sm text-primary transition-colors hover:bg-accent">
               {suggestion}
             </button>

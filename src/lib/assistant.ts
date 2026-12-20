@@ -2,7 +2,8 @@ import { useSyncExternalStore } from "react";
 import { api } from "./api";
 import type { AssistantCard, AssistantReply } from "./types";
 
-export type AssistantMessage = { role: "user" | "model"; text: string; cards?: AssistantCard[]; next?: string[]; failed?: boolean };
+export type AssistantItem = { id: string; title: string; image: string | null; price: number };
+export type AssistantMessage = { role: "user" | "model"; text: string; cards?: AssistantCard[]; next?: string[]; failed?: boolean; about?: AssistantItem };
 type State = { messages: AssistantMessage[]; busy: boolean };
 
 const KEY = "bechedaw-assistant";
@@ -36,11 +37,30 @@ function subscribe(listener: () => void) {
 
 export const useAssistant = () => useSyncExternalStore(subscribe, read, () => EMPTY);
 
+let seeing: AssistantItem | null = null;
+const seeingListeners = new Set<() => void>();
+
+export function setAssistantItem(item: AssistantItem | null) {
+  seeing = item;
+  seeingListeners.forEach((listener) => listener());
+}
+
+export const useAssistantItem = () =>
+  useSyncExternalStore(
+    (listener) => {
+      seeingListeners.add(listener);
+      return () => seeingListeners.delete(listener);
+    },
+    () => seeing,
+    () => null,
+  );
+
 export async function askAssistant(question: string, listingId?: string | null) {
   const clean = question.trim();
   const current = read();
   if (!clean || current.busy) return;
-  const history = [...current.messages.filter((message) => !message.failed), { role: "user" as const, text: clean }];
+  const about = listingId && seeing?.id === listingId && !current.messages.some((message) => message.about?.id === listingId) ? seeing : null;
+  const history: AssistantMessage[] = [...current.messages.filter((message) => !message.failed), { role: "user", text: clean, ...(about ? { about } : {}) }];
   write({ messages: history, busy: true });
   try {
     const { data } = await api<AssistantReply>("/assistant", {

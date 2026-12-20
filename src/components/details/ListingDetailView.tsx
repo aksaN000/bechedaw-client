@@ -14,7 +14,7 @@ import { PriceTag } from "@/components/listing/PriceTag";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { api, ApiError } from "@/lib/api";
-import { openAssistant } from "@/lib/assistant";
+import { openAssistant, setAssistantItem } from "@/lib/assistant";
 import { CONDITION_LABEL, formatDate, formatNumber, shortId, timeAgo } from "@/lib/format";
 import type { ListingDetail } from "@/lib/types";
 import { BuyBox } from "./BuyBox";
@@ -46,6 +46,12 @@ export function ListingDetailView({ id, initial }: { id: string; initial: Listin
       live = false;
     };
   }, [id, initial]);
+
+  useEffect(() => {
+    if (!listing) return;
+    setAssistantItem({ id: listing._id, title: listing.title, image: listing.images[0] ?? null, price: listing.price });
+    return () => setAssistantItem(null);
+  }, [listing]);
 
   if (error)
     return (
