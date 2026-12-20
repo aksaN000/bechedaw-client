@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import Image from "next/image";
-import { askAssistant, useAssistantItem } from "@/lib/assistant";
+import { askAssistant, setAssistantAttached, useAssistantSeeing } from "@/lib/assistant";
 import { AssistantChat } from "./AssistantChat";
 
 const HIDDEN = ["/assistant", "/checkout", "/login", "/register"];
@@ -16,8 +16,9 @@ export function AssistantLauncher() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const listing = pathname.match(/^\/listings\/([a-f\d]{24})$/i)?.[1] ?? null;
-  const item = useAssistantItem();
+  const { item, attached } = useAssistantSeeing();
   const seeing = item && item.id === listing ? item : null;
+  const askingAbout = seeing && attached ? listing : null;
   const [tipSeen, setTipSeen] = useState(() => typeof window !== "undefined" && localStorage.getItem(TIP_KEY) === "seen");
   const dismissTip = () => {
     localStorage.setItem(TIP_KEY, "seen");
@@ -28,7 +29,10 @@ export function AssistantLauncher() {
     const onOpen = (event: Event) => {
       setOpen(true);
       const question = (event as CustomEvent<string | null>).detail;
-      if (question) askAssistant(question, listing);
+      if (question) {
+        setAssistantAttached(true);
+        askAssistant(question, listing);
+      }
     };
     window.addEventListener("assistant:open", onOpen);
     return () => window.removeEventListener("assistant:open", onOpen);
@@ -76,26 +80,13 @@ export function AssistantLauncher() {
           <SheetTitle className="flex items-center gap-2 font-heading text-xl">
             <Sparkles className="size-5 text-sand-ink" aria-hidden /> Bechedaw Assistant
           </SheetTitle>
-          <SheetDescription>{listing ? "The assistant can see the item you are looking at. Ask about it, or for others like it." : "Tell it what you need, your budget and your city, or ask how buying and selling work."}</SheetDescription>
-          {seeing && (
-            <div className="flex items-center gap-3 rounded-xl border bg-muted/50 p-2">
-              {seeing.image && (
-                <span className="relative size-10 shrink-0 overflow-hidden rounded-lg bg-muted">
-                  <Image src={seeing.image} alt="" fill sizes="40px" className="object-cover" />
-                </span>
-              )}
-              <span className="min-w-0 text-sm">
-                <span className="block text-xs text-muted-foreground">Looking at</span>
-                <span className="block truncate font-medium">{seeing.title}</span>
-              </span>
-            </div>
-          )}
+          <SheetDescription>{seeing ? "The assistant can see the item you are looking at. Ask about it, or take it off below to ask about anything else." : "Tell it what you need, your budget and your city, or ask how buying and selling work."}</SheetDescription>
           <Link href={listing ? `/assistant?listing=${listing}` : "/assistant"} onClick={() => setOpen(false)} className="flex w-fit items-center gap-1.5 text-sm font-semibold text-primary hover:underline">
             <Expand className="size-3.5" aria-hidden /> Open the full page
           </Link>
         </SheetHeader>
         <div className="flex min-h-0 flex-1 flex-col p-4">
-          <AssistantChat variant="panel" listingId={listing} />
+          <AssistantChat variant="panel" listingId={askingAbout} attachment={seeing ? { item: seeing, attached } : null} />
         </div>
       </SheetContent>
     </Sheet>

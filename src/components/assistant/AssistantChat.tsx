@@ -1,13 +1,13 @@
 "use client";
 
-import { ArrowUp, Bot, RotateCcw, Sparkles } from "lucide-react";
+import { ArrowUp, Bot, Plus, RotateCcw, Sparkles, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ConditionBadge } from "@/components/listing/ConditionBadge";
 import { PriceTag } from "@/components/listing/PriceTag";
 import { Button } from "@/components/ui/button";
-import { askAssistant, clearAssistant, useAssistant } from "@/lib/assistant";
+import { askAssistant, type AssistantItem, clearAssistant, setAssistantAttached, useAssistant } from "@/lib/assistant";
 import type { AssistantCard } from "@/lib/types";
 import { formatTaka } from "@/lib/format";
 import { cn } from "@/lib/utils";
@@ -42,7 +42,17 @@ function Typing() {
   );
 }
 
-export function AssistantChat({ variant = "page", listingId = null, firstQuestion = null }: { variant?: "page" | "panel"; listingId?: string | null; firstQuestion?: string | null }) {
+export function AssistantChat({
+  variant = "page",
+  listingId = null,
+  firstQuestion = null,
+  attachment = null,
+}: {
+  variant?: "page" | "panel";
+  listingId?: string | null;
+  firstQuestion?: string | null;
+  attachment?: { item: AssistantItem; attached: boolean } | null;
+}) {
   const { messages, busy } = useAssistant();
   const [text, setText] = useState("");
   const bottom = useRef<HTMLDivElement>(null);
@@ -167,10 +177,34 @@ export function AssistantChat({ variant = "page", listingId = null, firstQuestio
     </form>
   );
 
+  const chip =
+    attachment &&
+    (attachment.attached ? (
+      <div className="mt-3 flex items-center gap-2.5 self-start rounded-xl border bg-muted/40 p-1.5 text-sm">
+        {attachment.item.image && (
+          <span className="relative size-9 shrink-0 overflow-hidden rounded-lg bg-muted">
+            <Image src={attachment.item.image} alt="" fill sizes="36px" className="object-cover" />
+          </span>
+        )}
+        <span className="min-w-0">
+          <span className="block text-xs text-muted-foreground">Asking about</span>
+          <span className="block max-w-52 truncate font-medium">{attachment.item.title}</span>
+        </span>
+        <button type="button" onClick={() => setAssistantAttached(false)} aria-label="Ask without this item" title="Ask about something else" className="ml-1 rounded-md p-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">
+          <X className="size-4" />
+        </button>
+      </div>
+    ) : (
+      <button type="button" onClick={() => setAssistantAttached(true)} className="mt-3 flex items-center gap-1.5 self-start rounded-full border border-dashed px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:border-primary hover:text-primary">
+        <Plus className="size-3.5" aria-hidden /> Ask about this item
+      </button>
+    ));
+
   if (panel)
     return (
       <div className="flex min-h-0 flex-1 flex-col">
         {thread}
+        {chip}
         {form}
         <div className="mt-2 flex items-center justify-between gap-3 text-xs text-muted-foreground">
           <span>Only real listings on Bechedaw.</span>

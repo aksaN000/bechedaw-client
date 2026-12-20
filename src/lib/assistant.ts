@@ -37,29 +37,34 @@ function subscribe(listener: () => void) {
 
 export const useAssistant = () => useSyncExternalStore(subscribe, read, () => EMPTY);
 
-let seeing: AssistantItem | null = null;
+type Seeing = { item: AssistantItem | null; attached: boolean };
+const NOTHING: Seeing = { item: null, attached: false };
+let seeing: Seeing = NOTHING;
 const seeingListeners = new Set<() => void>();
 
-export function setAssistantItem(item: AssistantItem | null) {
-  seeing = item;
+function setSeeing(next: Seeing) {
+  seeing = next;
   seeingListeners.forEach((listener) => listener());
 }
 
-export const useAssistantItem = () =>
+export const setAssistantItem = (item: AssistantItem | null) => setSeeing({ item, attached: Boolean(item) });
+export const setAssistantAttached = (attached: boolean) => setSeeing({ ...seeing, attached: attached && Boolean(seeing.item) });
+
+export const useAssistantSeeing = () =>
   useSyncExternalStore(
     (listener) => {
       seeingListeners.add(listener);
       return () => seeingListeners.delete(listener);
     },
     () => seeing,
-    () => null,
+    () => NOTHING,
   );
 
 export async function askAssistant(question: string, listingId?: string | null) {
   const clean = question.trim();
   const current = read();
   if (!clean || current.busy) return;
-  const about = listingId && seeing?.id === listingId && !current.messages.some((message) => message.about?.id === listingId) ? seeing : null;
+  const about = listingId && seeing.item?.id === listingId && !current.messages.some((message) => message.about?.id === listingId) ? seeing.item : null;
   const history: AssistantMessage[] = [...current.messages.filter((message) => !message.failed), { role: "user", text: clean, ...(about ? { about } : {}) }];
   write({ messages: history, busy: true });
   try {
