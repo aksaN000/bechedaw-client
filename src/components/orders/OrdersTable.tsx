@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { EmptyState } from "@/components/common/EmptyState";
 import { Pagination } from "@/components/common/Pagination";
+import { DatePicker } from "@/components/forms/DatePicker";
 import { OrderStatusBadge, PaymentBadge, TableShell, TableSkeleton } from "@/components/dashboard/ui";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -75,8 +76,8 @@ export function OrdersTable({ endpoint, linkBase, side, emptyText, dates = false
         </Select>
         {dates && (
           <>
-            <Input type="date" value={from} onChange={(event) => (setFrom(event.target.value), setPage(1))} className="w-40" aria-label="From date" />
-            <Input type="date" value={to} onChange={(event) => (setTo(event.target.value), setPage(1))} className="w-40" aria-label="To date" />
+            <DatePicker value={from} onChange={(value) => (setFrom(value), setPage(1))} placeholder="From date" clearable className="w-44" />
+            <DatePicker value={to} onChange={(value) => (setTo(value), setPage(1))} min={from || undefined} placeholder="To date" clearable className="w-44" />
           </>
         )}
       </div>
