@@ -42,11 +42,12 @@ const SOCIAL = [
 export function Footer() {
   return (
     <footer className="mt-20 border-t bg-card">
-      <div className="border-b bg-[#7b2340] text-white dark:bg-[#4a1426]">
-        <div className="container-page flex flex-col gap-5 py-8 md:flex-row md:items-center md:justify-between">
+      <div className="container-page pt-12">
+        <div className="relative flex flex-col gap-5 rounded-[1.75rem] border bg-accent px-6 py-7 pl-12 md:flex-row md:items-center md:justify-between md:px-10 md:pl-16">
+          <span className="absolute top-1/2 left-5 size-3.5 -translate-y-1/2 rounded-full bg-card ring-4 ring-sand/60 md:left-7" aria-hidden />
           <div>
-            <h2 className="font-heading text-2xl font-semibold">Good finds, once a week</h2>
-            <p className="mt-1 text-sm text-white/80">The best new listings near you and tips for selling faster. No spam.</p>
+            <h2 className="font-heading text-2xl font-semibold text-accent-foreground">Good finds, once a week</h2>
+            <p className="mt-1 text-sm text-muted-foreground">The best new listings near you and tips for selling faster. No spam.</p>
           </div>
           <NewsletterForm />
         </div>
