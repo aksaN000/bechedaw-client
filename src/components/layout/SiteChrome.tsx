@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { AssistantLauncher } from "@/components/assistant/AssistantLauncher";
 import { Footer } from "./Footer";
 import { Navbar } from "./Navbar";
 
@@ -15,6 +16,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
       <Navbar />
       <main className="min-h-[60vh]">{children}</main>
       <Footer />
+      <AssistantLauncher />
     </>
   );
 }
