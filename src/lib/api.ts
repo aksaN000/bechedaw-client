@@ -19,6 +19,8 @@ let cached: { token: string; until: number } | null = null;
 
 export async function getToken() {
   if (cached && cached.until > Date.now()) return cached.token;
+  const { data: session } = await authClient.getSession();
+  if (!session) return null;
   const { data } = await authClient.token();
   if (!data?.token) return null;
   cached = { token: data.token, until: Date.now() + 10 * 60_000 };
