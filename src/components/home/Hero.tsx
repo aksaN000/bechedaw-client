@@ -16,7 +16,7 @@ export function Hero({ live, sellers }: { live: number; sellers: number }) {
             <BadgeCheck className="size-4" /> Verified sellers, checked listings, card payments
           </p>
           <h1 className="font-heading text-4xl leading-[1.05] font-semibold tracking-tight sm:text-5xl lg:text-6xl">
-            Good things deserve a <span className="relative whitespace-nowrap text-primary">second home<svg viewBox="0 0 300 16" className="absolute -bottom-2 left-0 h-3 w-full text-shapla" aria-hidden><path d="M2 12C60 3 160 2 298 9" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" /></svg></span> nearby.
+            Good things deserve a <span className="relative whitespace-nowrap text-primary">second home<svg viewBox="0 0 300 16" className="absolute -bottom-2 left-0 h-3 w-full text-sand" aria-hidden><path d="M2 12C60 3 160 2 298 9" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" /></svg></span> nearby.
           </h1>
           <p className="mt-6 max-w-xl text-lg text-muted-foreground">
             Bechedaw is the organised neighbourhood bazaar for pre-owned goods in Bangladesh. Buy phones, furniture, bikes and books from sellers we have checked, and sell what you no longer use in minutes.
@@ -61,10 +61,10 @@ export function Hero({ live, sellers }: { live: number; sellers: number }) {
           <div className="tag-shape absolute top-8 -left-4 hidden -rotate-6 items-center gap-3 bg-card py-3 pr-5 pl-8 shadow-card sm:flex">
             <span className="size-2.5 rounded-full border-2 border-primary" />
             <span className="text-sm font-semibold">Like new, 2 years old</span>
-            <span className="rounded bg-shapla px-2 py-0.5 text-sm font-bold text-shapla-foreground">৳18,500</span>
+            <span className="rounded bg-sand px-2 py-0.5 text-sm font-bold text-sand-foreground">৳18,500</span>
           </div>
           <div className="absolute -right-3 bottom-16 hidden rotate-3 items-center gap-2 rounded-xl bg-primary px-4 py-3 text-primary-foreground shadow-card sm:flex">
-            <Search className="size-4 text-shapla" />
+            <Search className="size-4 text-sand" />
             <span className="text-sm font-semibold">&ldquo;study table under 5,000 in Mirpur&rdquo;</span>
           </div>
         </div>

@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 export function PriceTag({ price, previous, size = "md", className }: { price: number; previous?: number | null; size?: "md" | "lg"; className?: string }) {
   return (
     <span className={cn("inline-flex items-center gap-2", className)}>
-      <span className={cn("tag-shape relative inline-flex items-center bg-shapla font-bold text-shapla-foreground", size === "lg" ? "py-1.5 pr-4 pl-6 text-2xl" : "py-1 pr-2.5 pl-5 text-sm")}>
+      <span className={cn("tag-shape relative inline-flex items-center bg-sand font-bold text-sand-foreground", size === "lg" ? "py-1.5 pr-4 pl-6 text-2xl" : "py-1 pr-2.5 pl-5 text-sm")}>
         <span className={cn("absolute top-1/2 -translate-y-1/2 rounded-full bg-card", size === "lg" ? "left-2 size-2" : "left-1.5 size-1.5")} />
         {formatTaka(price)}
       </span>

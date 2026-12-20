@@ -52,7 +52,7 @@ export function SellerOverview() {
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
             <StatCard label="Listings" value={formatNumber(data.listings.total)} icon={Store} hint={`${data.listings.active} live, ${data.listings.pending} in review, ${data.listings.sold} sold`} />
             <StatCard label="Orders received" value={formatNumber(data.orders.orders)} icon={Package} hint={`${data.orders.delivered} delivered`} />
-            <StatCard label="Sales revenue" value={formatTaka(data.orders.revenue)} icon={Banknote} tone="shapla" hint="Paid orders, refunds excluded" />
+            <StatCard label="Sales revenue" value={formatTaka(data.orders.revenue)} icon={Banknote} tone="sand" hint="Paid orders, refunds excluded" />
             <StatCard label="To ship" value={formatNumber(data.orders.pendingShipments)} icon={Truck} tone={data.orders.pendingShipments ? "danger" : "muted"} hint={data.orders.pendingShipments ? "Paid and waiting for you" : "All caught up"} />
           </div>
           <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
@@ -77,7 +77,7 @@ export function SellerOverview() {
             <div className="space-y-6">
               <Panel title="Your rating">
                 <div className="flex items-center gap-3">
-                  <Star className="size-8 fill-shapla text-shapla" />
+                  <Star className="size-8 fill-sand text-sand" />
                   <div>
                     <p className="font-heading text-3xl font-semibold">{data.rating.count ? data.rating.average.toFixed(1) : "New"}</p>
                     <p className="text-sm text-muted-foreground">{data.rating.count ? `from ${data.rating.count} review${data.rating.count === 1 ? "" : "s"}` : "No reviews yet"}</p>

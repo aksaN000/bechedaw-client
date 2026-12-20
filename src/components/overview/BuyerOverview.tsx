@@ -45,7 +45,7 @@ export function BuyerOverview({ ordersHref, wishlistHref }: { ordersHref: string
         <div className="space-y-6">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
             <StatCard label="Orders placed" value={formatNumber(data.totals.orders)} icon={Package} hint={`${data.statuses.find((row) => row.status === "delivered")?.count ?? 0} delivered`} />
-            <StatCard label="Total spent" value={formatTaka(data.totals.spent)} icon={Wallet} tone="shapla" hint="Paid orders, refunds excluded" />
+            <StatCard label="Total spent" value={formatTaka(data.totals.spent)} icon={Wallet} tone="sand" hint="Paid orders, refunds excluded" />
             <StatCard label="Wishlist" value={formatNumber(data.totals.wishlist)} icon={Heart} hint="Saved listings" />
             <StatCard label="Refunded" value={formatTaka(data.totals.refunded)} icon={Undo2} tone="muted" />
           </div>

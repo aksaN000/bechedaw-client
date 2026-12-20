@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 export default function NotFound() {
   return (
     <div className="container-page flex min-h-[70vh] flex-col items-center justify-center py-16 text-center">
-      <div className="tag-shape flex items-center gap-3 bg-shapla py-3 pr-6 pl-10 text-shapla-foreground">
+      <div className="tag-shape flex items-center gap-3 bg-sand py-3 pr-6 pl-10 text-sand-foreground">
         <span className="font-heading text-5xl font-semibold">404</span>
       </div>
       <h1 className="mt-8 font-heading text-3xl font-semibold">This page has been sold</h1>

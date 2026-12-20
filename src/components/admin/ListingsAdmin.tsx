@@ -175,7 +175,7 @@ export function ListingsAdmin() {
                               size="icon-sm"
                               aria-label={listing.isFeatured ? "Unfeature" : "Feature"}
                               aria-pressed={listing.isFeatured}
-                              className={listing.isFeatured ? "text-shapla" : ""}
+                              className={listing.isFeatured ? "text-sand" : ""}
                               onClick={() => act(`/listings/${listing._id}/feature`, "PATCH", { isFeatured: !listing.isFeatured }, listing.isFeatured ? "Unfeatured" : "Featured").catch(() => null)}
                             >
                               <Sparkles className={listing.isFeatured ? "fill-current" : ""} />

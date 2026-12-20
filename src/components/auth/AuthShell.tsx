@@ -9,8 +9,8 @@ const TAGS = [
 export function AuthShell({ title, subtitle, children }: { title: string; subtitle: string; children: React.ReactNode }) {
   return (
     <div className="container-page grid grid-cols-1 min-h-[calc(100vh-4rem)] items-stretch gap-10 py-10 lg:grid-cols-2">
-      <section className="relative hidden overflow-hidden rounded-2xl bg-[#2e3287] p-10 text-white lg:flex dark:bg-[#1f2259] lg:flex-col lg:justify-between">
-        <div className="pointer-events-none absolute -top-24 -right-24 size-72 rounded-full bg-shapla/25 blur-3xl" />
+      <section className="relative hidden overflow-hidden rounded-2xl bg-[#7b2340] p-10 text-white lg:flex dark:bg-[#4a1426] lg:flex-col lg:justify-between">
+        <div className="pointer-events-none absolute -top-24 -right-24 size-72 rounded-full bg-sand/25 blur-3xl" />
         <Logo inverted className="text-white" />
         <div className="relative space-y-4">
           {TAGS.map((tag) => (
@@ -20,7 +20,7 @@ export function AuthShell({ title, subtitle, children }: { title: string; subtit
                 <span className="block text-sm font-semibold">{tag.item}</span>
                 <span className="block text-xs text-muted-foreground">{tag.place}</span>
               </span>
-              <span className="ml-3 rounded-md bg-shapla px-2 py-1 text-sm font-bold text-shapla-foreground">{tag.price}</span>
+              <span className="ml-3 rounded-md bg-sand px-2 py-1 text-sm font-bold text-sand-foreground">{tag.price}</span>
             </div>
           ))}
         </div>

@@ -38,7 +38,7 @@ export function AdminOverview() {
             <StatCard label="Buyers" value={formatNumber(data.totals.users)} icon={Users} hint={`${data.totals.banned} banned accounts`} />
             <StatCard label="Sellers" value={formatNumber(data.totals.sellers)} icon={BadgeCheck} hint={`${data.totals.sellersApproved} approved, ${data.totals.sellersPending} pending`} />
             <StatCard label="Listings" value={formatNumber(data.listings.total)} icon={ClipboardList} hint={`${data.listings.active} live, ${data.listings.pending} pending, ${data.listings.sold} sold`} />
-            <StatCard label="Revenue" value={formatTaka(data.totals.revenue)} icon={Banknote} tone="shapla" hint={`From ${formatNumber(data.totals.orders)} paid orders, refunds excluded`} />
+            <StatCard label="Revenue" value={formatTaka(data.totals.revenue)} icon={Banknote} tone="sand" hint={`From ${formatNumber(data.totals.orders)} paid orders, refunds excluded`} />
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <Link href="/dashboard/admin/sellers?tab=applications" className="block">
