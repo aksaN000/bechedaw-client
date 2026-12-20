@@ -97,7 +97,7 @@ export function AssistantChat({
           </div>
         </div>
       )}
-      {messages.length === 0 && !busy && !listingId && (
+      {messages.length === 0 && !busy && !listingId && !attachment && (
         <p className="chat-in mx-auto max-w-sm text-center text-xs text-muted-foreground">Open the assistant from any listing and it can see that item, so you can simply ask &ldquo;is this a fair price?&rdquo;</p>
       )}
       {messages.map((message, index) => (
@@ -167,9 +167,9 @@ export function AssistantChat({
         }}
         rows={1}
         maxLength={800}
-        placeholder={listingId ? "Ask about this item" : "Ask about an item, a price, or how Bechedaw works"}
+        placeholder={listingId ? "Ask about this item" : panel ? "Ask anything" : "Ask about an item, a price, or how Bechedaw works"}
         aria-label="Your question"
-        className="max-h-36 min-h-10 flex-1 resize-none bg-transparent px-3 py-2 text-sm outline-none"
+        className="max-h-36 min-h-10 flex-1 resize-none bg-transparent px-3 py-2.5 text-sm leading-5 outline-none placeholder:truncate"
       />
       <Button type="submit" size="icon" disabled={busy || !text.trim()} aria-label="Send">
         <ArrowUp />
