@@ -34,11 +34,11 @@ export function Receipt({ id }: { id: string }) {
             <p className="text-sm text-muted-foreground">Order {shortId(order._id)}</p>
           </div>
         </header>
-        <section className="grid grid-cols-2 gap-6 py-6 text-sm">
+        <section className="grid grid-cols-1 gap-6 py-6 text-sm sm:grid-cols-2">
           <div>
             <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">Billed to</p>
             <p className="mt-1 font-medium">{order.buyer.name}</p>
-            <p>{order.buyer.email}</p>
+            <p className="break-all">{order.buyer.email}</p>
             <p className="mt-2">{order.shippingAddress.address}</p>
             <p>{order.shippingAddress.city}</p>
           </div>
