@@ -168,3 +168,7 @@ Then run `npm run seed` in the server to add the sample listings, orders and rev
 ## Photo credits
 
 The sample listing photos are freely licensed images from Wikimedia Commons (public domain, CC0, CC BY and CC BY-SA). Each photo's author, licence and source are listed on the site's [Photo credits](/credits) page and in `src/data/photo-credits.json`.
+
+## License
+
+[MIT](LICENSE)
