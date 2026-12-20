@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { forgetToken } from "@/lib/api";
 import { signOut } from "@/lib/auth-client";
 import { initials } from "@/lib/format";
@@ -31,6 +31,8 @@ export function useLogout() {
   };
 }
 
+const ROLE_LABEL: Record<string, string> = { admin: "Admin", seller: "Seller", user: "Buyer" };
+
 export function UserMenu({ user }: { user: SessionUser }) {
   const logout = useLogout();
   const home = dashboardHome(user);
@@ -39,39 +41,47 @@ export function UserMenu({ user }: { user: SessionUser }) {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger className="rounded-full outline-none focus-visible:ring-3 focus-visible:ring-ring/50" aria-label="Account menu">
-        <UserAvatar name={user.name} image={user.image} className="size-9 border" />
+      <DropdownMenuTrigger className="ml-1 rounded-full outline-none ring-offset-2 ring-offset-background focus-visible:ring-2 focus-visible:ring-ring" aria-label="Account menu">
+        <UserAvatar name={user.name} image={user.image} className="size-9 ring-2 ring-primary/25 ring-offset-2 ring-offset-background" />
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-60">
-        <DropdownMenuLabel className="font-normal">
-          <span className="block truncate font-semibold">{user.name}</span>
-          <span className="block truncate text-xs text-muted-foreground">{user.email}</span>
+      <DropdownMenuContent align="end" className="w-72">
+        <DropdownMenuLabel className="flex items-center gap-3 py-2 font-normal text-foreground">
+          <UserAvatar name={user.name} image={user.image} className="size-10" />
+          <span className="min-w-0 flex-1">
+            <span className="block truncate text-sm font-semibold">{user.name}</span>
+            <span className="block truncate text-xs text-muted-foreground">{user.email}</span>
+          </span>
+          <span className="shrink-0 rounded-full bg-accent px-2 py-0.5 text-[0.7rem] font-semibold text-accent-foreground">
+            {ROLE_LABEL[user.role ?? "user"] ?? "Buyer"}
+          </span>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
-        <DropdownMenuItem asChild>
-          <Link href={home}>
-            <LayoutDashboard /> Dashboard
-          </Link>
-        </DropdownMenuItem>
-        {user.role === "seller" && (
+        <DropdownMenuGroup>
           <DropdownMenuItem asChild>
-            <Link href="/dashboard/seller/listings">
-              <Store /> My Listings
+            <Link href={home}>
+              <LayoutDashboard /> Dashboard
             </Link>
           </DropdownMenuItem>
-        )}
-        {user.role !== "admin" && (
+          {user.role === "seller" && (
+            <DropdownMenuItem asChild>
+              <Link href="/dashboard/seller/listings">
+                <Store /> My Listings
+              </Link>
+            </DropdownMenuItem>
+          )}
+          {user.role !== "admin" && (
+            <DropdownMenuItem asChild>
+              <Link href={ordersHref}>
+                <Package /> My Orders
+              </Link>
+            </DropdownMenuItem>
+          )}
           <DropdownMenuItem asChild>
-            <Link href={ordersHref}>
-              <Package /> My Orders
+            <Link href={profileHref}>
+              <UserRound /> Profile Settings
             </Link>
           </DropdownMenuItem>
-        )}
-        <DropdownMenuItem asChild>
-          <Link href={profileHref}>
-            <UserRound /> Profile Settings
-          </Link>
-        </DropdownMenuItem>
+        </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuItem variant="destructive" onSelect={logout}>
           <LogOut /> Logout

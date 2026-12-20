@@ -48,7 +48,10 @@ export function NotificationBell() {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-80 p-0">
-        <DropdownMenuLabel className="px-4 py-3 text-sm">Notifications</DropdownMenuLabel>
+        <DropdownMenuLabel className="flex items-center justify-between px-4 py-3 text-sm font-semibold text-foreground">
+          Notifications
+          {unread > 0 && <span className="rounded-full bg-accent px-2 py-0.5 text-xs font-semibold text-accent-foreground">{unread} new</span>}
+        </DropdownMenuLabel>
         <DropdownMenuSeparator className="m-0" />
         <div className="max-h-96 overflow-y-auto">
           {items.length === 0 ? (
