@@ -1,6 +1,6 @@
 "use client";
 
-import { Menu } from "lucide-react";
+import { Menu, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -19,6 +19,7 @@ export const NAV_LINKS = [
   { href: "/", label: "Home" },
   { href: "/listings", label: "Browse Listings" },
   { href: "/categories", label: "Categories" },
+  { href: "/assistant", label: "Assistant" },
   { href: "/about", label: "About Us" },
   { href: "/contact", label: "Contact" },
 ];
@@ -37,12 +38,13 @@ export function Navbar() {
         <Logo />
         <nav className="hidden items-center gap-1 xl:flex" aria-label="Main">
           {NAV_LINKS.map((link) => (
-            <Link key={link.href} href={link.href} className={cn("rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground", active(link.href) && "text-primary")}>
+            <Link key={link.href} href={link.href} className={cn("flex items-center whitespace-nowrap rounded-lg px-2.5 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground 2xl:px-3", active(link.href) && "text-primary")}>
+              {link.href === "/assistant" && <Sparkles className="mr-1 inline size-3.5 text-sand-ink" aria-hidden />}
               {link.label}
             </Link>
           ))}
         </nav>
-        <NavSearch className="ml-auto hidden w-full max-w-xs md:block" />
+        <NavSearch className="ml-auto hidden w-full max-w-xs min-w-40 md:block" />
         <div className="ml-auto flex items-center gap-1 md:ml-0">
           <ThemeToggle />
           {isPending ? (
@@ -78,7 +80,8 @@ export function Navbar() {
                 <nav className="flex flex-col" aria-label="Mobile">
                   {NAV_LINKS.map((link) => (
                     <Link key={link.href} href={link.href} onClick={() => setOpen(false)} className={cn("rounded-lg px-3 py-2.5 font-medium hover:bg-muted", active(link.href) && "bg-accent text-accent-foreground")}>
-                      {link.label}
+                      {link.href === "/assistant" && <Sparkles className="mr-1 inline size-3.5 text-sand-ink" aria-hidden />}
+              {link.label}
                     </Link>
                   ))}
                 </nav>
