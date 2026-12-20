@@ -69,7 +69,7 @@ export function AssistantLauncher() {
           <SheetTitle className="flex items-center gap-2 font-heading text-xl">
             <Sparkles className="size-5 text-sand-ink" aria-hidden /> Bechedaw Assistant
           </SheetTitle>
-          <SheetDescription>{seeing ? "The assistant can see the item you are looking at. Ask about it, or take it off below to ask about anything else." : "Tell it what you need, your budget and your city, or ask how buying and selling work."}</SheetDescription>
+          <SheetDescription>{seeing ? (attached ? "Asking about the item you are viewing. Take it off below to ask about anything else." : "Ask anything, or add the item you are viewing below to ask about it.") : "Tell it what you need, your budget and your city, or ask how buying and selling work."}</SheetDescription>
           <Link href={listing ? `/assistant?listing=${listing}` : "/assistant"} onClick={() => setOpen(false)} className="flex w-fit items-center gap-1.5 text-sm font-semibold text-primary hover:underline">
             <Expand className="size-3.5" aria-hidden /> Open the full page
           </Link>

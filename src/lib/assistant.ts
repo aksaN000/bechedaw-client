@@ -47,7 +47,7 @@ function setSeeing(next: Seeing) {
   seeingListeners.forEach((listener) => listener());
 }
 
-export const setAssistantItem = (item: AssistantItem | null) => setSeeing({ item, attached: Boolean(item) });
+export const setAssistantItem = (item: AssistantItem | null) => setSeeing({ item, attached: false });
 export const setAssistantAttached = (attached: boolean) => setSeeing({ ...seeing, attached: attached && Boolean(seeing.item) });
 
 export const useAssistantSeeing = () =>
