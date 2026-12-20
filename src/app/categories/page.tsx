@@ -19,7 +19,7 @@ export default async function CategoriesPage() {
         {!categories?.length ? (
           <EmptyState title="Categories could not load" text="Please refresh the page in a moment." />
         ) : (
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {categories.map((category, index) => (
               <Reveal key={category._id} delay={(index % 3) * 0.06}>
                 <Link href={`/categories/${category.slug}`} className="group flex h-full flex-col overflow-hidden rounded-xl border bg-card shadow-card transition-all hover:-translate-y-0.5 hover:border-primary/40">

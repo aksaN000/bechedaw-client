@@ -78,7 +78,7 @@ export function BrowseView() {
   const filters = <Filters key={`${values.minPrice}|${values.maxPrice}`} values={values} onChange={(patch) => (update(patch), setOpen(false))} onReset={() => (reset(), setOpen(false))} />;
 
   return (
-    <div className="container-page grid gap-8 py-8 lg:grid-cols-[250px_1fr]">
+    <div className="container-page grid grid-cols-1 gap-8 py-8 lg:grid-cols-[250px_1fr]">
       <aside className="hidden lg:block">
         <div className="sticky top-24">{filters}</div>
       </aside>

@@ -78,7 +78,7 @@ export function ListingDetailView({ id }: { id: string }) {
           <AlertTriangle className="mt-0.5 size-4 shrink-0 text-warning" /> {banner}
         </p>
       )}
-      <div className="grid gap-10 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-2">
         <Gallery images={listing.images} title={listing.title} />
         <div className="space-y-6">
           <div className="space-y-3">
@@ -148,7 +148,7 @@ export function ListingDetailView({ id }: { id: string }) {
           </Link>
         </div>
       </div>
-      <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_360px]">
+      <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-[1fr_360px]">
         <section>
           <h2 className="mb-3 font-heading text-2xl font-semibold">About this item</h2>
           <p className="leading-7 whitespace-pre-line text-muted-foreground">{listing.description}</p>
@@ -190,7 +190,7 @@ export function ListingDetailView({ id }: { id: string }) {
 
 function DetailSkeleton() {
   return (
-    <div className="container-page grid gap-10 py-14 lg:grid-cols-2">
+    <div className="container-page grid grid-cols-1 gap-10 py-14 lg:grid-cols-2">
       <Skeleton className="aspect-square rounded-2xl" />
       <div className="space-y-4">
         <Skeleton className="h-5 w-32" />

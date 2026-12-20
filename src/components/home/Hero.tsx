@@ -11,7 +11,7 @@ export function Hero({ live, sellers }: { live: number; sellers: number }) {
   const photo = scene("Kawran");
   return (
     <section className="relative overflow-hidden border-b bg-clay/50">
-      <div className="container-page grid items-center gap-12 py-14 md:py-20 lg:grid-cols-[1.05fr_1fr]">
+      <div className="container-page grid grid-cols-1 items-center gap-12 py-14 md:py-20 lg:grid-cols-[1.05fr_1fr]">
         <Reveal>
           <p className="mb-5 inline-flex items-center gap-2 rounded-full border bg-card px-3 py-1 text-xs font-semibold text-primary">
             <BadgeCheck className="size-4" /> Verified sellers, checked listings, card payments

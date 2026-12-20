@@ -33,7 +33,7 @@ export function StatCard({ label, value, hint, icon: Icon, tone = "primary" }: {
 
 export function StatSkeleton({ count = 4 }: { count?: number }) {
   return (
-    <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
       {Array.from({ length: count }).map((_, index) => (
         <Skeleton key={index} className="h-32 rounded-xl" />
       ))}

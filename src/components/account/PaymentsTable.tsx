@@ -27,7 +27,7 @@ export function PaymentsTable({ endpoint, orderBase, paidLabel = "Paid", showPar
   return (
     <div className="space-y-5">
       {data && (
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <StatCard label={paidLabel} value={formatTaka(data.totals.paid)} icon={Banknote} hint={search || status !== "all" ? "For the current filter" : "All time"} />
           <StatCard label="Refunded" value={formatTaka(data.totals.refunded)} icon={Undo2} tone="danger" />
         </div>

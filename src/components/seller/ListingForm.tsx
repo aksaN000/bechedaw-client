@@ -77,7 +77,7 @@ export function ListingForm({ listing }: { listing?: Listing }) {
   const priceDrop = listing && !contentDirty && price > 0 && price < listing.price && (listing.status === "approved" || listing.status === "active");
 
   return (
-    <form onSubmit={form.handleSubmit(submit)} noValidate className="grid gap-6 xl:grid-cols-[1fr_340px]">
+    <form onSubmit={form.handleSubmit(submit)} noValidate className="grid grid-cols-1 gap-6 xl:grid-cols-[1fr_340px]">
       <div className="space-y-6">
         <Panel title="Photos">
           <Controller control={form.control} name="images" render={({ field }) => <ImagePicker value={field.value} onChange={field.onChange} max={6} invalid={Boolean(errors.images)} />} />
@@ -96,7 +96,7 @@ export function ListingForm({ listing }: { listing?: Listing }) {
               <Textarea id="description" rows={6} placeholder="How old is it, how was it used, what comes with it, and any marks or faults." aria-invalid={Boolean(errors.description)} {...form.register("description")} />
               <FieldError errors={[errors.description]} />
             </Field>
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Field data-invalid={Boolean(errors.categoryId)}>
                 <FieldLabel>Category</FieldLabel>
                 <Controller

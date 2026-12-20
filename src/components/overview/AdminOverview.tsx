@@ -34,13 +34,13 @@ export function AdminOverview() {
         <StatSkeleton count={8} />
       ) : (
         <div className="space-y-6">
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
             <StatCard label="Buyers" value={formatNumber(data.totals.users)} icon={Users} hint={`${data.totals.banned} banned accounts`} />
             <StatCard label="Sellers" value={formatNumber(data.totals.sellers)} icon={BadgeCheck} hint={`${data.totals.sellersApproved} approved, ${data.totals.sellersPending} pending`} />
             <StatCard label="Listings" value={formatNumber(data.listings.total)} icon={ClipboardList} hint={`${data.listings.active} live, ${data.listings.pending} pending, ${data.listings.sold} sold`} />
             <StatCard label="Revenue" value={formatTaka(data.totals.revenue)} icon={Banknote} tone="marigold" hint={`From ${formatNumber(data.totals.orders)} paid orders, refunds excluded`} />
           </div>
-          <div className="grid gap-4 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <Link href="/dashboard/admin/sellers?tab=applications" className="block">
               <StatCard label="Applications to review" value={formatNumber(data.applications.pending)} icon={FileClock} tone={data.applications.pending ? "danger" : "muted"} hint={`${data.applications.approved} approved, ${data.applications.rejected} rejected so far`} />
             </Link>
@@ -51,7 +51,7 @@ export function AdminOverview() {
               <StatCard label="Orders waiting to ship" value={formatNumber(data.totals.pendingShipments)} icon={Truck} tone="muted" hint="Paid, not shipped yet" />
             </Link>
           </div>
-          <div className="grid gap-6 xl:grid-cols-2">
+          <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
             <Panel title="Revenue by month">
               <TrendChart data={data.orderTrend} field="revenue" label="Revenue" money />
             </Panel>
@@ -65,7 +65,7 @@ export function AdminOverview() {
               <PairedBars data={data.approvalTrend} first={{ field: "approved", label: "Approved" }} second={{ field: "rejected", label: "Rejected" }} />
             </Panel>
           </div>
-          <div className="grid gap-6 xl:grid-cols-[1fr_1.2fr]">
+          <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1fr_1.2fr]">
             <Panel title="Most popular categories">
               <BarList rows={data.categories.map((category) => ({ label: category.name, value: category.listings, hint: `(${category.live} live)` }))} />
             </Panel>

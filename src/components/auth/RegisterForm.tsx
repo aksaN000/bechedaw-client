@@ -74,7 +74,7 @@ export function RegisterForm() {
         <FieldGroup>
           <Field data-invalid={Boolean(errors.accountType)}>
             <FieldLabel>How will you use Bechedaw?</FieldLabel>
-            <div className="grid gap-3 sm:grid-cols-2" role="radiogroup">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2" role="radiogroup">
               {CHOICES.map((item) => (
                 <button
                   key={item.value}
@@ -108,7 +108,7 @@ export function RegisterForm() {
             <Input id="email" type="email" autoComplete="email" aria-invalid={Boolean(errors.email)} {...form.register("email")} />
             <FieldError errors={[errors.email]} />
           </Field>
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Field data-invalid={Boolean(errors.password)}>
               <FieldLabel htmlFor="password">Password</FieldLabel>
               <Input id="password" type="password" autoComplete="new-password" aria-invalid={Boolean(errors.password)} {...form.register("password")} />

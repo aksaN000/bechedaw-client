@@ -202,7 +202,7 @@ function Applications() {
         <EmptyState title={status === "pending" ? "No applications waiting" : "Nothing here"} text={status === "pending" ? "New seller applications show up here." : undefined} />
       ) : (
         <>
-          <div className="grid gap-4 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             {data.items.map((application) => {
               const isLink = application.nidOrDocument.startsWith("http");
               return (

@@ -71,11 +71,11 @@ export function CheckoutView({ listingId }: { listingId: string }) {
     <div className="container-page py-10">
       <h1 className="font-heading text-3xl font-semibold md:text-4xl">Checkout</h1>
       <p className="mt-2 text-muted-foreground">Confirm where it should go, then pay by card on Stripe&apos;s secure page.</p>
-      <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_380px]">
+      <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[1fr_380px]">
         <form onSubmit={form.handleSubmit(pay)} noValidate className="rounded-xl border bg-card p-6">
           <h2 className="mb-5 text-lg font-semibold">Shipping details</h2>
           <FieldGroup>
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Field data-invalid={Boolean(errors.name)}>
                 <FieldLabel htmlFor="name">Receiver&apos;s name</FieldLabel>
                 <Input id="name" aria-invalid={Boolean(errors.name)} {...form.register("name")} />

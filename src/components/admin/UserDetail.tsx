@@ -74,7 +74,7 @@ export function UserDetail({ id }: { id: string }) {
           </p>
         </Panel>
       )}
-      <div className="grid gap-6 xl:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
         <Panel title="Orders as a buyer">
           <RecentOrders orders={user.bought} linkBase="/dashboard/admin/orders" side="buyer" />
         </Panel>

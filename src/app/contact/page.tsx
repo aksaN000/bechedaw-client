@@ -16,7 +16,7 @@ export default function ContactPage() {
   return (
     <>
       <PageHeader eyebrow="Contact" title="We are here to help" text="Questions about an order, a refund, or your seller application? Write to us and we usually reply within a working day." />
-      <div className="container-page grid gap-10 py-12 lg:grid-cols-[1fr_1.4fr]">
+      <div className="container-page grid grid-cols-1 gap-10 py-12 lg:grid-cols-[1fr_1.4fr]">
         <div className="space-y-4">
           {WAYS.map((way) => (
             <div key={way.title} className="flex gap-4 rounded-xl border bg-card p-5">

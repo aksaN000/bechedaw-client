@@ -60,7 +60,7 @@ export function SellerView({ id }: { id: string }) {
   return (
     <>
       <section className="border-b bg-clay/60">
-        <div className="container-page grid gap-8 py-10 md:grid-cols-[1fr_300px]">
+        <div className="container-page grid grid-cols-1 gap-8 py-10 md:grid-cols-[1fr_300px]">
           {seller ? (
             <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
               <UserAvatar name={seller.name} image={seller.image} className="size-24 border-4 border-card" />
@@ -141,7 +141,7 @@ export function SellerView({ id }: { id: string }) {
         <section>
           <h2 className="mb-6 font-heading text-2xl font-semibold">What buyers say</h2>
           {reviews && reviews.items.length > 0 ? (
-            <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
               {reviews.items.map((review) => (
                 <ReviewCard key={review._id} review={review} />
               ))}

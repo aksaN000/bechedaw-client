@@ -66,7 +66,7 @@ export function ProfileForm({ seller = false }: { seller?: boolean }) {
   if (!me) return <Skeleton className="h-[520px] rounded-xl" />;
   const { errors, isSubmitting, isDirty } = form.formState;
   return (
-    <form onSubmit={form.handleSubmit(save)} noValidate className="grid gap-6 lg:grid-cols-[1fr_320px]">
+    <form onSubmit={form.handleSubmit(save)} noValidate className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_320px]">
       <div className="space-y-6">
         <Panel title="Personal details">
           <FieldGroup>
@@ -79,7 +79,7 @@ export function ProfileForm({ seller = false }: { seller?: boolean }) {
               <Input id="name" aria-invalid={Boolean(errors.name)} {...form.register("name")} />
               <FieldError errors={[errors.name]} />
             </Field>
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Field>
                 <FieldLabel htmlFor="email">Email</FieldLabel>
                 <Input id="email" value={me.email} disabled />

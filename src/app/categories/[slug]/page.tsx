@@ -20,7 +20,7 @@ export default async function CategoryPage({ params }: Props) {
   return (
     <>
       <section className="relative overflow-hidden border-b bg-clay/60">
-        <div className="container-page grid items-center gap-8 py-10 md:grid-cols-[1fr_320px]">
+        <div className="container-page grid grid-cols-1 items-center gap-8 py-10 md:grid-cols-[1fr_320px]">
           <div>
             <nav className="mb-3 text-sm text-muted-foreground">
               <Link href="/categories" className="hover:text-primary">

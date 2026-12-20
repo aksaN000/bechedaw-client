@@ -122,7 +122,7 @@ export function OrderDetail({ id, backHref }: { id: string; backHref: string }) 
           </Button>
         )}
       </div>
-      <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_340px]">
         <div className="space-y-6">
           <Panel title="Item">
             <div className="flex gap-4">

@@ -89,7 +89,7 @@ export function SellerApplication({ approvedHref }: { approvedHref: string }) {
 
   const { errors, isSubmitting } = form.formState;
   return (
-    <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_320px]">
       <form onSubmit={form.handleSubmit(submit)} noValidate>
         <Panel title={data?.status === "rejected" ? "Send a new application" : "Tell us about your shop"}>
           {data?.status === "rejected" && (

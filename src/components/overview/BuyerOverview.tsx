@@ -43,13 +43,13 @@ export function BuyerOverview({ ordersHref, wishlistHref }: { ordersHref: string
         <StatSkeleton />
       ) : (
         <div className="space-y-6">
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
             <StatCard label="Orders placed" value={formatNumber(data.totals.orders)} icon={Package} hint={`${data.statuses.find((row) => row.status === "delivered")?.count ?? 0} delivered`} />
             <StatCard label="Total spent" value={formatTaka(data.totals.spent)} icon={Wallet} tone="marigold" hint="Paid orders, refunds excluded" />
             <StatCard label="Wishlist" value={formatNumber(data.totals.wishlist)} icon={Heart} hint="Saved listings" />
             <StatCard label="Refunded" value={formatTaka(data.totals.refunded)} icon={Undo2} tone="muted" />
           </div>
-          <div className="grid gap-6 xl:grid-cols-[1.3fr_1fr]">
+          <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1.3fr_1fr]">
             <Panel title="Spending by month">
               <TrendChart data={data.trend} field="spent" label="Spent" money kind="bar" />
             </Panel>
@@ -75,7 +75,7 @@ export function BuyerOverview({ ordersHref, wishlistHref }: { ordersHref: string
             {data.recentReviews.length === 0 ? (
               <p className="py-4 text-center text-sm text-muted-foreground">You have not reviewed anything yet. Delivered orders can be reviewed from the order page.</p>
             ) : (
-              <ul className="grid gap-4 md:grid-cols-3">
+              <ul className="grid grid-cols-1 gap-4 md:grid-cols-3">
                 {data.recentReviews.map((review) => (
                   <li key={review._id} className="rounded-lg border p-4">
                     <Stars value={review.rating} />

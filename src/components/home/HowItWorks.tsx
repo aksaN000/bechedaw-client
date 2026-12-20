@@ -13,7 +13,7 @@ export function HowItWorks() {
   return (
     <section id="how-it-works" className="container-page scroll-mt-24 py-20">
       <SectionHeading eyebrow="How Bechedaw.com works" title="From a crowded group post to a sale in four steps" />
-      <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <ol className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {STEPS.map((step, index) => (
           <Reveal key={step.title} delay={index * 0.08}>
             <li className="relative h-full rounded-xl border bg-card p-6 shadow-card">

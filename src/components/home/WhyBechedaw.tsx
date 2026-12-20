@@ -14,7 +14,7 @@ export function WhyBechedaw() {
   return (
     <section className="container-page py-20">
       <SectionHeading eyebrow="Why choose Bechedaw.com?" title="All the bargains of a buy-and-sell group, none of the guesswork" />
-      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-5">
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-5">
         {BENEFITS.map((benefit, index) => (
           <Reveal key={benefit.title} delay={index * 0.06} className={index < 2 ? "lg:col-span-1" : ""}>
             <div className="h-full rounded-xl border-t-4 border-t-primary bg-card p-6 shadow-card">

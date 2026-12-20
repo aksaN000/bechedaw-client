@@ -8,7 +8,7 @@ const TAGS = [
 
 export function AuthShell({ title, subtitle, children }: { title: string; subtitle: string; children: React.ReactNode }) {
   return (
-    <div className="container-page grid min-h-[calc(100vh-4rem)] items-stretch gap-10 py-10 lg:grid-cols-2">
+    <div className="container-page grid grid-cols-1 min-h-[calc(100vh-4rem)] items-stretch gap-10 py-10 lg:grid-cols-2">
       <section className="relative hidden overflow-hidden rounded-2xl bg-[#0e5a43] p-10 text-white lg:flex dark:bg-[#143a2e] lg:flex-col lg:justify-between">
         <div className="pointer-events-none absolute -top-24 -right-24 size-72 rounded-full bg-marigold/25 blur-3xl" />
         <Logo inverted className="text-white" />

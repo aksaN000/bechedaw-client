@@ -49,13 +49,13 @@ export function SellerOverview() {
         <StatSkeleton />
       ) : (
         <div className="space-y-6">
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
             <StatCard label="Listings" value={formatNumber(data.listings.total)} icon={Store} hint={`${data.listings.active} live, ${data.listings.pending} in review, ${data.listings.sold} sold`} />
             <StatCard label="Orders received" value={formatNumber(data.orders.orders)} icon={Package} hint={`${data.orders.delivered} delivered`} />
             <StatCard label="Sales revenue" value={formatTaka(data.orders.revenue)} icon={Banknote} tone="marigold" hint="Paid orders, refunds excluded" />
             <StatCard label="To ship" value={formatNumber(data.orders.pendingShipments)} icon={Truck} tone={data.orders.pendingShipments ? "danger" : "muted"} hint={data.orders.pendingShipments ? "Paid and waiting for you" : "All caught up"} />
           </div>
-          <div className="grid gap-6 xl:grid-cols-2">
+          <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
             <Panel title="Revenue by month">
               <TrendChart data={data.trend} field="revenue" label="Revenue" money />
             </Panel>
@@ -63,7 +63,7 @@ export function SellerOverview() {
               <TrendChart data={data.trend} field="orders" label="Orders" kind="bar" color={2} />
             </Panel>
           </div>
-          <div className="grid gap-6 xl:grid-cols-[1.3fr_1fr]">
+          <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1.3fr_1fr]">
             <Panel
               title="Recent orders"
               action={

@@ -10,7 +10,7 @@ export default function CreditsPage() {
     <>
       <PageHeader eyebrow="Credits" title="Photo credits" text="The sample listings use freely licensed photos from Wikimedia Commons. Thank you to every photographer below. Each photo links to its source page and licence." />
       <div className="container-page py-12">
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {PHOTO_CREDITS.map((photo) => (
             <li key={photo.image} className="flex gap-3 rounded-lg border bg-card p-3">
               <div className="relative size-16 shrink-0 overflow-hidden rounded-md bg-muted">

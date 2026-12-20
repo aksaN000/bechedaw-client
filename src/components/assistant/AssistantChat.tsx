@@ -117,7 +117,7 @@ export function AssistantChat() {
                 {message.text}
               </div>
               {message.cards && message.cards.length > 0 && (
-                <div className="grid gap-2 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                   {message.cards.map((card) => (
                     <Card key={card.id} card={card} />
                   ))}
