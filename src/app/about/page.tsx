@@ -1,14 +1,21 @@
-import { BadgeCheck, HandCoins, Recycle, Users } from "lucide-react";
+import { BadgeCheck, Check, HandCoins, Recycle, Users, X } from "lucide-react";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { PageHeader } from "@/components/common/PageHeader";
 import { HowItWorks } from "@/components/home/HowItWorks";
 import { Reveal } from "@/components/motion/Reveal";
 import { Button } from "@/components/ui/button";
-import { scene } from "@/lib/photos";
 
 export const metadata: Metadata = { title: "About us", description: "Why we built Bechedaw.com, a trusted marketplace for pre-owned goods in Bangladesh." };
+
+const COMPARE = [
+  ["Who is selling", "A stranger with a nickname", "A seller our team verified"],
+  ["The price", "\u201cInbox me\u201d", "Shown on every listing"],
+  ["The listing", "Buried in minutes", "Checked before it goes live"],
+  ["Paying", "Cash, with no record", "Card payment with a receipt"],
+  ["If it goes wrong", "You are on your own", "Refunds handled by our team"],
+  ["Reviews", "Anyone can post one", "Only from real buyers"],
+];
 
 const VALUES = [
   { icon: BadgeCheck, title: "Trust first", text: "Sellers are checked, listings are moderated, and payments are verified on our server before anyone ships." },
@@ -18,7 +25,6 @@ const VALUES = [
 ];
 
 export default function AboutPage() {
-  const photo = scene("Bongo");
   return (
     <>
       <PageHeader eyebrow="About us" title="Buying used should not feel like a gamble" text="Bechedaw.com (বেচে দাও, 'sell it on') started from a simple frustration: buying used things in Bangladesh meant scrolling crowded social media groups, chasing sellers who never reply, and hoping a stranger was honest." />
@@ -32,7 +38,27 @@ export default function AboutPage() {
           </div>
         </Reveal>
         <Reveal delay={0.1}>
-          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-muted">{photo && <Image src={photo.image} alt="Shoppers near Bongo Bazaar in Dhaka" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />}</div>
+          <div className="overflow-hidden rounded-2xl border bg-card shadow-card">
+            <div className="grid grid-cols-[1fr_1fr] border-b text-sm font-semibold">
+              <p className="px-4 py-3 text-muted-foreground sm:px-5">In a buy-and-sell group</p>
+              <p className="bg-primary px-4 py-3 text-primary-foreground sm:px-5">On Bechedaw</p>
+            </div>
+            <dl>
+              {COMPARE.map(([topic, before, after]) => (
+                <div key={topic} className="grid grid-cols-[1fr_1fr] border-b last:border-b-0">
+                  <dt className="sr-only">{topic}</dt>
+                  <dd className="flex gap-2 px-4 py-3 text-sm text-muted-foreground sm:px-5">
+                    <X className="mt-0.5 size-4 shrink-0 text-destructive/70" aria-hidden />
+                    {before}
+                  </dd>
+                  <dd className="flex gap-2 bg-accent/40 px-4 py-3 text-sm font-medium sm:px-5">
+                    <Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
+                    {after}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </Reveal>
       </section>
       <section className="border-y bg-card py-16">
