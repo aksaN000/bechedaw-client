@@ -86,7 +86,7 @@ export function AssistantChat({
           <span className="grid size-12 place-items-center rounded-full bg-sand/25">
             <Sparkles className="size-6 text-sand-ink" />
           </span>
-          <p className="mt-3 font-semibold">{listingId ? "Ask about this item" : "What are you looking for?"}</p>
+          <p className="mt-3 font-semibold">{listingId ? "Ask about the item you're viewing" : "What are you looking for?"}</p>
           <p className="mt-1 max-w-sm text-sm text-muted-foreground">{listingId ? "The assistant can see this listing, its price and its seller." : "Describe it in your own words, with a budget or a city if you like."}</p>
           <div className="mt-6 flex flex-wrap justify-center gap-2">
             {starters.map((starter, index) => (
@@ -196,7 +196,7 @@ export function AssistantChat({
       </div>
     ) : (
       <button type="button" onClick={() => setAssistantAttached(true)} className="mt-3 flex items-center gap-1.5 self-start rounded-full border border-dashed px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:border-primary hover:text-primary">
-        <Plus className="size-3.5" aria-hidden /> Ask about this item
+        <Plus className="size-3.5" aria-hidden /> Ask about the item you&apos;re viewing
       </button>
     ));
 
