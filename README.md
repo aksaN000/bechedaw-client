@@ -4,7 +4,7 @@
 
 Pre-owned, well loved, nearby. পুরনো জিনিস, নতুন ঠিকানা।
 
-**Live site:** added after deployment
+**Live site:** https://bechedaw-bd.vercel.app
 
 **Server repository:** https://github.com/aksaN000/bechedaw-server
 
