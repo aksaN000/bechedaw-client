@@ -1,6 +1,5 @@
 import { ArrowRight, BadgeCheck, Store } from "lucide-react";
 import Link from "next/link";
-import { NavSearch } from "@/components/layout/NavSearch";
 import { Button } from "@/components/ui/button";
 import { formatNumber } from "@/lib/format";
 import { HeroWish } from "./HeroWish";
@@ -31,9 +30,6 @@ export function Hero({ live, sellers }: { live: number; sellers: number }) {
                 Explore Listings <ArrowRight />
               </Link>
             </Button>
-          </div>
-          <div className="mt-8 max-w-md">
-            <NavSearch />
           </div>
           <dl className="mt-8 flex gap-8">
             <div>
