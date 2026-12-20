@@ -63,10 +63,14 @@ export function Hero({ live, sellers }: { live: number; sellers: number }) {
             <span className="text-sm font-semibold">Like new, 2 years old</span>
             <span className="rounded bg-sand px-2 py-0.5 text-sm font-bold text-sand-foreground">৳18,500</span>
           </div>
-          <div className="absolute -right-3 bottom-16 hidden rotate-3 items-center gap-2 rounded-xl bg-primary px-4 py-3 text-primary-foreground shadow-card sm:flex">
+          <Link
+            href={`/assistant?q=${encodeURIComponent("A study table under 5,000 taka in Mirpur")}`}
+            className="absolute -right-3 bottom-16 hidden rotate-3 items-center gap-2 rounded-xl bg-primary px-4 py-3 text-primary-foreground shadow-card transition-transform hover:rotate-0 hover:scale-105 sm:flex"
+            aria-label="Ask the assistant for a study table under 5,000 taka in Mirpur"
+          >
             <Search className="size-4 text-sand" />
             <span className="text-sm font-semibold">&ldquo;study table under 5,000 in Mirpur&rdquo;</span>
-          </div>
+          </Link>
         </div>
       </div>
     </section>
