@@ -26,8 +26,8 @@ const CONDITION_NOTE = {
   refurbished: "Repaired or restored to full working order.",
 };
 
-export function ListingDetailView({ id }: { id: string }) {
-  const [listing, setListing] = useState<(ListingDetail & { heldBy?: string | null }) | null>(null);
+export function ListingDetailView({ id, initial }: { id: string; initial: ListingDetail | null }) {
+  const [listing, setListing] = useState<(ListingDetail & { heldBy?: string | null }) | null>(initial);
   const [error, setError] = useState<{ status: number; message: string } | null>(null);
   const cancelled = useSearchParams().get("checkout") === "cancelled";
 
@@ -36,6 +36,7 @@ export function ListingDetailView({ id }: { id: string }) {
   }, [cancelled]);
 
   useEffect(() => {
+    if (initial) return;
     let live = true;
     api<ListingDetail>(`/listings/${id}`)
       .then(({ data }) => live && setListing(data))
@@ -43,7 +44,7 @@ export function ListingDetailView({ id }: { id: string }) {
     return () => {
       live = false;
     };
-  }, [id]);
+  }, [id, initial]);
 
   if (error)
     return (
