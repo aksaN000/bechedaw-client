@@ -11,8 +11,7 @@ Pre-owned, well loved, nearby. পুরনো জিনিস, নতুন ঠ
 **Server repository:** https://github.com/aksaN000/bechedaw-server
 
 <p align="center">
-  <img src="docs/screenshots/home.webp" width="74%" alt="Home page with the assistant card and the promise tags" />
-  <img src="docs/screenshots/phone.webp" width="22%" alt="Home page on a phone" />
+  <img src="docs/screenshots/home.webp" width="100%" alt="Home page with the assistant card and the promise tags" />
 </p>
 
 | Browse with filters | A listing |
