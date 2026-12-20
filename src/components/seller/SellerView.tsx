@@ -15,7 +15,7 @@ import { api, type Page } from "@/lib/api";
 import { formatDate } from "@/lib/format";
 import type { Listing, Review } from "@/lib/types";
 
-type Seller = {
+export type Seller = {
   _id: string;
   name: string;
   businessName: string | null;
@@ -27,27 +27,30 @@ type Seller = {
   rating: { average: number; count: number; breakdown: { star: number; count: number }[] };
 };
 
-export function SellerView({ id }: { id: string }) {
-  const [seller, setSeller] = useState<Seller | null>(null);
+export function SellerView({ id, initial }: { id: string; initial: { seller: Seller; reviews: Page<Review> | null; listings: Page<Listing> | null } | null }) {
+  const [seller, setSeller] = useState<Seller | null>(initial?.seller ?? null);
   const [missing, setMissing] = useState(false);
-  const [listings, setListings] = useState<Page<Listing> | null>(null);
-  const [reviews, setReviews] = useState<Page<Review> | null>(null);
+  const [listings, setListings] = useState<Page<Listing> | null>(initial?.listings ?? null);
+  const [reviews, setReviews] = useState<Page<Review> | null>(initial?.reviews ?? null);
   const [page, setPage] = useState(1);
+  const [listingsPage, setListingsPage] = useState(initial?.listings ? 1 : 0);
 
   useEffect(() => {
+    if (initial) return;
     api<Seller>(`/users/sellers/${id}`, { auth: false })
       .then(({ data }) => setSeller(data))
       .catch(() => setMissing(true));
     api<Page<Review>>(`/reviews/seller/${id}?limit=6`, { auth: false })
       .then(({ data }) => setReviews(data))
       .catch(() => null);
-  }, [id]);
+  }, [id, initial]);
 
   useEffect(() => {
+    if (listingsPage === page) return;
     api<Page<Listing>>(`/listings?seller=${id}&limit=8&page=${page}`, { auth: false })
-      .then(({ data }) => setListings(data))
+      .then(({ data }) => (setListings(data), setListingsPage(page)))
       .catch(() => null);
-  }, [id, page]);
+  }, [id, page, listingsPage]);
 
   if (missing)
     return (
