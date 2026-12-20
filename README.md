@@ -1,5 +1,7 @@
 # Bechedaw.com
 
+[![CI](https://github.com/aksaN000/bechedaw-client/actions/workflows/ci.yml/badge.svg)](https://github.com/aksaN000/bechedaw-client/actions/workflows/ci.yml)
+
 **Bechedaw.com** (বেচে দাও, "sell it on") is a community marketplace for pre-owned goods in Bangladesh. Buyers find phones, furniture, bikes, books and more from sellers who have been verified by an admin, pay by card, and track the order until it arrives. Sellers list what they no longer use, and every listing is checked before it goes live.
 
 Pre-owned, well loved, nearby. পুরনো জিনিস, নতুন ঠিকানা।
@@ -7,6 +9,28 @@ Pre-owned, well loved, nearby. পুরনো জিনিস, নতুন ঠ
 **Live site:** https://bechedaw-bd.vercel.app
 
 **Server repository:** https://github.com/aksaN000/bechedaw-server
+
+<p align="center">
+  <img src="docs/screenshots/home.webp" width="74%" alt="Home page with the assistant card and the promise tags" />
+  <img src="docs/screenshots/phone.webp" width="22%" alt="Home page on a phone" />
+</p>
+
+| Browse with filters | A listing |
+|---|---|
+| ![Browse page with category, condition and location filters](docs/screenshots/browse.webp) | ![Listing page with photos, price, the verified seller and Buy now](docs/screenshots/detail.webp) |
+| **The assistant, asked about an item** | **Seller dashboard** |
+| ![The assistant panel answering whether a listing's price is fair](docs/screenshots/assistant.webp) | ![Seller dashboard with sales, revenue by month and recent orders](docs/screenshots/seller.webp) |
+
+<details>
+<summary>More screenshots</summary>
+
+| Admin overview | My Orders |
+|---|---|
+| ![Admin overview with buyers, sellers, listings, revenue and review queues](docs/screenshots/admin.webp) | ![Buyer's orders table with payment and delivery status](docs/screenshots/orders.webp) |
+| **Categories** | **About: why it exists** |
+| ![Shop by category with photos and counts](docs/screenshots/categories.webp) | ![About page comparing a buy-and-sell group with Bechedaw](docs/screenshots/about.webp) |
+
+</details>
 
 ## Why it exists
 
@@ -57,6 +81,23 @@ The admin dashboard shows platform totals and trends, and lets an admin:
 - remove abusive or fake reviews.
 
 Every decision that affects someone (approval, rejection, removal, refund, suspension) sends them a notification with the reason.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  user([Browser]) --> site["Next.js site<br/>Vercel, Mumbai"]
+  site -- "Better Auth sessions<br/>and Google sign-in" --> db[("MongoDB Atlas")]
+  site -- "REST with a short-lived JWT" --> api["Express API<br/>Vercel, Mumbai"]
+  api -- "verifies the JWT with<br/>the site's public keys" --> site
+  api --> db
+  api -- "Checkout and refunds" --> stripe["Stripe"]
+  stripe -- "webhook confirms payment" --> api
+  api -- "assistant with<br/>listing search tools" --> gemini["Google Gemini"]
+  api -- "photo uploads" --> imgbb["imgbb"]
+```
+
+The site signs people in with Better Auth and hands the browser a short-lived JWT. The API checks that token against the site's public keys, so the two apps never share a secret. A payment only counts once the Stripe webhook (or a server-side check of the session) confirms it, and the assistant can only name listings its search tool actually returned.
 
 ## Key features
 
