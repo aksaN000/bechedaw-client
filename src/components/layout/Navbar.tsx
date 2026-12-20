@@ -6,6 +6,8 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { openAssistant } from "@/lib/assistant";
 import { useSession } from "@/lib/auth-client";
 import { dashboardHome, type SessionUser } from "@/lib/roles";
 import { cn } from "@/lib/utils";
@@ -19,7 +21,6 @@ export const NAV_LINKS = [
   { href: "/", label: "Home" },
   { href: "/listings", label: "Browse Listings" },
   { href: "/categories", label: "Categories" },
-  { href: "/assistant", label: "Assistant" },
   { href: "/about", label: "About Us" },
   { href: "/contact", label: "Contact" },
 ];
@@ -36,16 +37,31 @@ export function Navbar() {
     <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur supports-backdrop-filter:bg-background/75">
       <div className="container-page flex h-16 items-center gap-4">
         <Logo />
-        <nav className="hidden items-center gap-1 xl:flex" aria-label="Main">
+        <nav className="ml-2 hidden items-center gap-0.5 xl:flex" aria-label="Main">
           {NAV_LINKS.map((link) => (
-            <Link key={link.href} href={link.href} className={cn("flex items-center whitespace-nowrap rounded-lg px-2.5 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground 2xl:px-3", active(link.href) && "text-primary")}>
-              {link.href === "/assistant" && <Sparkles className="mr-1 inline size-3.5 text-sand-ink" aria-hidden />}
+            <Link
+              key={link.href}
+              href={link.href}
+              aria-current={active(link.href) ? "page" : undefined}
+              className={cn(
+                "whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground",
+                active(link.href) && "bg-accent text-accent-foreground hover:text-accent-foreground",
+              )}
+            >
               {link.label}
             </Link>
           ))}
         </nav>
-        <NavSearch className="ml-auto hidden w-full max-w-xs min-w-40 md:block" />
-        <div className="ml-auto flex items-center gap-1 md:ml-0">
+        <NavSearch className="ml-auto hidden w-full max-w-64 min-w-40 md:block" />
+        <div className="ml-auto flex items-center gap-0.5 md:ml-1">
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button variant="ghost" size="icon" aria-label="Ask the assistant" onClick={() => openAssistant()}>
+                <Sparkles className="size-4.5 text-sand-ink dark:text-sand" />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent side="bottom">Ask the assistant</TooltipContent>
+          </Tooltip>
           <ThemeToggle />
           {isPending ? (
             <span className="size-9 animate-pulse rounded-full bg-muted" />
@@ -78,10 +94,10 @@ export function Navbar() {
               <div className="flex flex-col gap-4 px-4 pb-6">
                 <NavSearch onDone={() => setOpen(false)} />
                 <nav className="flex flex-col" aria-label="Mobile">
-                  {NAV_LINKS.map((link) => (
-                    <Link key={link.href} href={link.href} onClick={() => setOpen(false)} className={cn("rounded-lg px-3 py-2.5 font-medium hover:bg-muted", active(link.href) && "bg-accent text-accent-foreground")}>
-                      {link.href === "/assistant" && <Sparkles className="mr-1 inline size-3.5 text-sand-ink" aria-hidden />}
-              {link.label}
+                  {[...NAV_LINKS, { href: "/assistant", label: "Assistant" }].map((link) => (
+                    <Link key={link.href} href={link.href} onClick={() => setOpen(false)} className={cn("flex items-center gap-2 rounded-lg px-3 py-2.5 font-medium hover:bg-muted", active(link.href) && "bg-accent text-accent-foreground")}>
+                      {link.href === "/assistant" && <Sparkles className="size-4 text-sand-ink dark:text-sand" aria-hidden />}
+                      {link.label}
                     </Link>
                   ))}
                 </nav>

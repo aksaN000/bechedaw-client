@@ -24,7 +24,7 @@ export function NavSearch({ className, onDone }: { className?: string; onDone?: 
       <input
         value={text}
         onChange={(event) => setText(event.target.value)}
-        placeholder="Search phones, sofas, bicycles..."
+        placeholder="Search listings"
         aria-label="Search listings"
         className="h-10 w-full rounded-full border border-input bg-card pr-4 pl-9 text-sm outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30"
       />
