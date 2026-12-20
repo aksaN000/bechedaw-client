@@ -50,9 +50,9 @@ export function UserMenu({ user }: { user: SessionUser }) {
           <span className="min-w-0 flex-1">
             <span className="block truncate text-sm font-semibold">{user.name}</span>
             <span className="block truncate text-xs text-muted-foreground">{user.email}</span>
-          </span>
-          <span className="shrink-0 rounded-full bg-accent px-2 py-0.5 text-[0.7rem] font-semibold text-accent-foreground">
-            {ROLE_LABEL[user.role ?? "user"] ?? "Buyer"}
+            <span className="mt-1.5 inline-block rounded-full bg-accent px-2 py-0.5 text-[0.7rem] font-semibold text-accent-foreground">
+              {ROLE_LABEL[user.role ?? "user"] ?? "Buyer"}
+            </span>
           </span>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
