@@ -2,7 +2,6 @@ import { ArrowRight, BadgeCheck, Search, Store } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { NavSearch } from "@/components/layout/NavSearch";
-import { Reveal } from "@/components/motion/Reveal";
 import { Button } from "@/components/ui/button";
 import { formatNumber } from "@/lib/format";
 import { scene } from "@/lib/photos";
@@ -12,7 +11,7 @@ export function Hero({ live, sellers }: { live: number; sellers: number }) {
   return (
     <section className="relative overflow-hidden border-b bg-clay/50">
       <div className="container-page grid grid-cols-1 items-center gap-12 py-14 md:py-20 lg:grid-cols-[1.05fr_1fr]">
-        <Reveal>
+        <div data-rise="">
           <p className="mb-5 inline-flex items-center gap-2 rounded-full border bg-card px-3 py-1 text-xs font-semibold text-primary">
             <BadgeCheck className="size-4" /> Verified sellers, checked listings, card payments
           </p>
@@ -52,8 +51,8 @@ export function Hero({ live, sellers }: { live: number; sellers: number }) {
               <dd className="font-heading text-2xl font-semibold">8</dd>
             </div>
           </dl>
-        </Reveal>
-        <Reveal delay={0.15} className="relative">
+        </div>
+        <div data-rise="" className="relative" style={{ animationDelay: "0.15s" }}>
           <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] border-8 border-card bg-muted shadow-2xl sm:aspect-[5/4] lg:aspect-[4/5]">
             {photo && <Image src={photo.image} alt="Shoppers at Kawran Bazar in Dhaka" fill priority sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />}
             <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
@@ -68,7 +67,7 @@ export function Hero({ live, sellers }: { live: number; sellers: number }) {
             <Search className="size-4 text-shapla" />
             <span className="text-sm font-semibold">&ldquo;study table under 5,000 in Mirpur&rdquo;</span>
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   );
