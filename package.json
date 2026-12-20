@@ -9,7 +9,8 @@
     "start": "next start -p 3100",
     "lint": "eslint",
     "demo-users": "node --env-file=.env.local --import tsx scripts/create-demo-users.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/lib.test.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.22",

@@ -142,6 +142,10 @@ Private pages are checked on the server, so refreshing a dashboard keeps you log
 | `sonner` | Toast messages |
 | `next-themes` | Light and dark theme |
 
+## Tests
+
+`npm test` runs the unit tests in `tests/` with Node's built-in test runner: taka formatting, time-ago labels, order ids, initials, role-based dashboard routing and the query-string builder. CI runs them, along with the typecheck and lint, on every push.
+
 ## Running locally
 
 1. Start the API from the `bechedaw-server` repository (it runs on port 5100).
