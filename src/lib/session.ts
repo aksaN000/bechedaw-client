@@ -1,12 +1,13 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { cache } from "react";
 import { auth } from "./auth";
 import type { SessionUser } from "./roles";
 
-export async function currentUser() {
+export const currentUser = cache(async () => {
   const session = await auth.api.getSession({ headers: await headers() });
   return (session?.user ?? null) as (SessionUser & { image?: string | null }) | null;
-}
+});
 
 export async function requireRole(role: "user" | "seller" | "admin", path: string) {
   const user = await currentUser();
