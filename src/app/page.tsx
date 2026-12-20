@@ -21,7 +21,7 @@ export default async function HomePage() {
   ]);
   return (
     <>
-      <Hero live={stats?.live ?? 0} sellers={stats?.sellers ?? 0} picks={featured?.items.slice(0, 3) ?? []} />
+      <Hero live={stats?.live ?? 0} sellers={stats?.sellers ?? 0} />
       <section className="container-page py-20">
         <SectionHeading eyebrow="Featured" title="Hand-picked by our team" text="Good condition, fair prices, and sellers with a track record." href="/listings?featured=true" />
         <ListingRow items={featured?.items ?? null} emptyTitle="No featured listings yet" emptyText="Our team picks standout listings every week. Browse everything in the meantime." />
