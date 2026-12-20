@@ -87,7 +87,7 @@ export function DashboardShell({ kind, user, children }: Props) {
           </SidebarMenu>
         </SidebarFooter>
       </Sidebar>
-      <SidebarInset>
+      <SidebarInset className="min-w-0">
         <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b bg-background/90 px-4 backdrop-blur md:px-6">
           <SidebarTrigger />
           <span className="hidden rounded-full bg-accent px-2.5 py-0.5 text-xs font-semibold text-accent-foreground sm:inline">{ROLE_LABEL[kind]}</span>
@@ -103,7 +103,7 @@ export function DashboardShell({ kind, user, children }: Props) {
             </div>
           </div>
         </header>
-        <div className="flex-1 p-4 md:p-8">{children}</div>
+        <div className="min-w-0 flex-1 p-4 md:p-8">{children}</div>
       </SidebarInset>
     </SidebarProvider>
   );
