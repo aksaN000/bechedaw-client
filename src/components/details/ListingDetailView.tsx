@@ -14,6 +14,7 @@ import { PriceTag } from "@/components/listing/PriceTag";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { api, ApiError } from "@/lib/api";
+import { openAssistant } from "@/lib/assistant";
 import { CONDITION_LABEL, formatDate, formatNumber, shortId, timeAgo } from "@/lib/format";
 import type { ListingDetail } from "@/lib/types";
 import { BuyBox } from "./BuyBox";
@@ -140,13 +141,13 @@ export function ListingDetailView({ id, initial }: { id: string; initial: Listin
               </div>
             </div>
           )}
-          <Link href={`/assistant?listing=${listing._id}`} className="flex items-center gap-3 rounded-xl border border-dashed p-4 text-sm transition-colors hover:border-primary hover:bg-accent/40">
+          <button type="button" onClick={() => openAssistant("Tell me about this item. Is the price fair, and what should I check before buying?")} className="flex items-center gap-3 rounded-xl border border-dashed p-4 text-left text-sm transition-colors hover:border-primary hover:bg-accent/40">
             <MessageCircleQuestion className="size-5 text-primary" />
             <span>
               <span className="block font-semibold">Ask the assistant about this item</span>
               <span className="text-muted-foreground">Is the price fair? What does the condition mean? How does buying work?</span>
             </span>
-          </Link>
+          </button>
         </div>
       </div>
       <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-[1fr_360px]">
