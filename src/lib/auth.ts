@@ -5,7 +5,8 @@ import { nextCookies } from "better-auth/next-js";
 import { jwt } from "better-auth/plugins";
 import { MongoClient, ObjectId } from "mongodb";
 
-const client = new MongoClient(process.env.MONGODB_URI ?? "mongodb://127.0.0.1:27017");
+const cache = globalThis as typeof globalThis & { bechedawAuthMongo?: MongoClient };
+const client = (cache.bechedawAuthMongo ??= new MongoClient(process.env.MONGODB_URI ?? "mongodb://127.0.0.1:27017", { maxPoolSize: 5, maxIdleTimeMS: 30_000 }));
 const db = client.db(process.env.DB_NAME ?? "bechedaw");
 const siteUrl = process.env.BETTER_AUTH_URL ?? "http://localhost:3000";
 
