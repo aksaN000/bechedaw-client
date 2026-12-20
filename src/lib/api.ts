@@ -15,20 +15,30 @@ export class ApiError extends Error {
 export type ApiResponse<T> = { success: boolean; message: string; data: T };
 export type Page<T> = { items: T[]; meta: { page: number; limit: number; total: number; totalPages: number } };
 
-let cached: { token: string; until: number } | null = null;
+let cached: { token: string | null; until: number } | null = null;
+let pending: Promise<string | null> | null = null;
+
+async function fetchToken() {
+  let token: string | null = null;
+  const { data: session } = await authClient.getSession({
+    fetchOptions: { onSuccess: (context) => void (token = context.response.headers.get("set-auth-jwt")) },
+  });
+  const found = session ? token : null;
+  cached = { token: found, until: Date.now() + (found ? 10 * 60_000 : 30_000) };
+  return found;
+}
 
 export async function getToken() {
   if (cached && cached.until > Date.now()) return cached.token;
-  const { data: session } = await authClient.getSession();
-  if (!session) return null;
-  const { data } = await authClient.token();
-  if (!data?.token) return null;
-  cached = { token: data.token, until: Date.now() + 10 * 60_000 };
-  return data.token;
+  pending ??= fetchToken().finally(() => {
+    pending = null;
+  });
+  return pending;
 }
 
 export function forgetToken() {
   cached = null;
+  pending = null;
 }
 
 type Options = Omit<RequestInit, "body"> & { body?: unknown; auth?: boolean };
@@ -38,7 +48,7 @@ export async function api<T>(path: string, { body, auth = true, headers, ...rest
   const response = await fetch(`${API_URL}${path}`, {
     cache: "no-store",
     ...rest,
-    headers: { "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}), ...headers },
+    headers: { ...(body === undefined ? {} : { "Content-Type": "application/json" }), ...(token ? { Authorization: `Bearer ${token}` } : {}), ...headers },
     body: body === undefined ? undefined : JSON.stringify(body),
   });
   const json = await response.json().catch(() => null);
