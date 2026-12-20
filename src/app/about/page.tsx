@@ -21,7 +21,7 @@ export default function AboutPage() {
   const photo = scene("Bongo");
   return (
     <>
-      <PageHeader eyebrow="About us" title="The bazaar, organised" text="Bechedaw.com (বেচে দাও, 'sell it on') started from a simple frustration: buying used things in Bangladesh meant scrolling crowded social media groups, chasing sellers who never reply, and hoping a stranger was honest." />
+      <PageHeader eyebrow="About us" title="Buying used should not feel like a gamble" text="Bechedaw.com (বেচে দাও, 'sell it on') started from a simple frustration: buying used things in Bangladesh meant scrolling crowded social media groups, chasing sellers who never reply, and hoping a stranger was honest." />
       <section className="container-page grid grid-cols-1 items-center gap-12 py-16 lg:grid-cols-2">
         <Reveal>
           <h2 className="font-heading text-3xl font-semibold">Why we built it</h2>
